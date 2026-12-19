@@ -4,7 +4,7 @@
 |---|---|
 | Kaggle notebook version | 15 (`madhab452/land-cover-recognition-without-optical-imagery`) |
 | Run date | Not recorded. The output files are time-stamped 2026-12-11 09:02; pulled and pushed to GitHub on 2026-12-19 |
-| Hardware | Kaggle NVIDIA T4 GPU, mixed precision, 4 data workers |
+| Hardware | Kaggle CPU, 4 data workers. The log says `Device: cpu` (PyTorch 2.11.0+cpu); no GPU was used. Mixed precision is a no-op on CPU |
 | Notebook | `land_cover.ipynb` in this folder (the exact Kaggle v15 source) |
 | Output | `artifacts/` in this folder (figures, CSVs, `metrics.json`, `RESULTS.md`) |
 | Local run of the same experiment | [`../v15_local/`](../v15_local/VERSION_NOTE.md); side by side in [`../v15_local/COMPARISON.md`](../v15_local/COMPARISON.md) |
@@ -16,14 +16,14 @@ Run the full experiment once on every patch of the 20% archive: ResNet-50 on opt
 
 ## What changed from the previous version
 
-Compared with [v14](../v14/VERSION_NOTE.md), the experiment setting is the same (1 seed, 3 epochs, batch 32). The notebook code was cleaned up:
+Compared with the run before it (Kaggle v14, not kept here), the experiment setting is the same (1 seed, 3 epochs, batch 32). The notebook code was cleaned up:
 
 - removed `sample_fraction` and `archive_fraction`; the notebook always uses the full archive;
 - removed `max_train`, `max_val` and `max_test`;
 - removed the 600-patch probe references;
 - each local run now gets its own timestamped artifacts folder.
 
-All scores (micro-F1, macro-F1, mAP) and best epochs are identical to v14. Only the training times differ.
+All scores (micro-F1, macro-F1, mAP) and best epochs are identical to the previous run (v14). Only the training times differ.
 
 ## Settings
 
@@ -69,4 +69,4 @@ Radar reached its best epoch at 2, not 3.
 
 ## Next version
 
-v16: `seeds = (42, 1337, 2026)`, `epochs = 30`, `batch_size = 128` on GPU. Then per-class validation thresholds and `pos_weight` (see `todo_note.pdf`).
+Raise epochs and seeds, and make sure the GPU is really used first (this run logged `Device: cpu`). The notebook now has a `sample_fraction` setting (1.0 = all patches, the setting of this run).

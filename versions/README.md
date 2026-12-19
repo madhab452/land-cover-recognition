@@ -1,14 +1,13 @@
 # Versions
 
-One folder per Kaggle run. Each folder holds the exact notebook that ran, the small output files, and a `VERSION_NOTE.md` that says what we did and what we learned.
+One folder per run. Each folder holds the notebook that ran, the small outputs, and a `VERSION_NOTE.md` that says what we did and what we learned.
 
-| Version | Date | Setting | Micro-F1 (optical / radar / fused) | Note |
-|---|---|---|---|---|
-| [v14](v14/VERSION_NOTE.md) | output downloaded 2026-12-10 | ResNet-50, 1 seed, 3 epochs, Kaggle T4 | 0.7228 / 0.6589 / 0.7243 | First full-archive run. |
-| [v15](v15/VERSION_NOTE.md) | pushed 2026-12-19 | ResNet-50, 1 seed, 3 epochs, Kaggle T4 | 0.7228 / 0.6589 / 0.7243 | Pilot. First version on GitHub. |
-| [v15_local](v15_local/VERSION_NOTE.md) | 2026-12-09 to 12-10 | same experiment as v15, Mac CPU | 0.7162 / 0.6380 / 0.7182 | Local run. [Compared with v15](v15_local/COMPARISON.md). |
-| [v17_local](v17_local/VERSION_NOTE.md) | 2026-12-19 | 1% of archive (960 patches), 1 seed, 3 epochs, Mac CPU | 0.5035 / 0.4252 / 0.4816 | Tests the restored `sample_fraction`. Kaggle v17 runs the same notebook. |
-| v16 | cancelled | planned: 3 seeds, 30 epochs, batch 128 | — | Cancelled before it finished (needed about 276 h). Kaggle numbers it 16, so the next push became v17. |
+| Version | Setting | Micro-F1 (optical / radar / fused) | Note |
+|---|---|---|---|
+| [v15](v15/VERSION_NOTE.md) | ResNet-50, all 96,007 patches, 1 seed, 3 epochs, Kaggle CPU | 0.7228 / 0.6589 / 0.7243 | Pilot. Released as `v15`. |
+| [v15_local](v15_local/VERSION_NOTE.md) | same experiment, Mac CPU | 0.7162 / 0.6380 / 0.7182 | Local run. [Compared with v15](v15_local/COMPARISON.md). |
+
+Other runs (the 1% test run `v17` / `v17_local` and a Kaggle-vs-local comparison for it) are on the branch `v17-comparison`.
 
 ## How to add a version
 
