@@ -397,7 +397,7 @@ para(
     "last layer is replaced with 19 outputs. All layers are fine-tuned. We chose "
     "ResNet-50 because the BigEarthNet v2.0 authors also use it, so our scores "
     "can be checked against theirs. This model is already implemented in our "
-    "notebook (artifacts/land_cover.ipynb)."
+    "notebook (land_cover.ipynb)."
 )
 h2("4.7 Training Setup")
 table(
@@ -468,7 +468,7 @@ caption("Table 5. Planned figures (F) and tables (T). All figures are saved to a
 # ---------------------------------------------------------------- 6
 h1("6. Code and Repository Plan")
 para("The code follows this proposal and runs top to bottom in one notebook "
-     "(artifacts/land_cover.ipynb). The notebook covers:")
+     "(land_cover.ipynb). The notebook covers:")
 bullets([
     "dataset loading, preprocessing, normalisation and the train / validation / test split;",
     "augmentation, model definitions (custom CNN and ResNet-50) and training;",

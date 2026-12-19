@@ -1,6 +1,6 @@
 # Versions (the `artifacts/` folder)
 
-`land_cover.ipynb` here is the current notebook. Each `vNN` folder below is one run.
+Each `vNN` folder below is one run. The current notebook is `land_cover.ipynb` in the repository root.
 
 One folder per run. Each folder holds the notebook that ran, the small outputs, and a `VERSION_NOTE.md` that says what we did and what we learned.
 

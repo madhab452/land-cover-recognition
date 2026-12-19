@@ -30,7 +30,7 @@ Version history and what each run did: `artifacts/README.md`.
 - [ ] Fill in the Zenodo DOI and the public Kaggle notebook link
 - [ ] Export to PDF and check the layout
 
-## B. Code (`artifacts/land_cover.ipynb`)
+## B. Code (`land_cover.ipynb`)
 
 Already in the notebook:
 
@@ -55,7 +55,7 @@ Still to do:
 - [ ] Extras: ROC curves, Grad-CAM maps, error analysis
 - [ ] Notebook runs top to bottom on Kaggle with no manual edits
 - [ ] Clear outputs of old runs, then re-run so figures match the code
-- [ ] Keep `kaggle_push/land_cover.ipynb` in sync with `artifacts/land_cover.ipynb`
+- [ ] Keep `kaggle_push/land_cover.ipynb` in sync with `land_cover.ipynb`
 
 ## C. Front end (SE students only)
 

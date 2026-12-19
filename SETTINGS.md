@@ -1,6 +1,6 @@
 # Setting values and why
 
-Every number in the **Configuration** cell of `artifacts/land_cover.ipynb`, what the Group 24 proposal asks for, what this run actually uses, and the reason for any difference. The notebook carries the same table in the markdown cell right below `Config`.
+Every number in the **Configuration** cell of `land_cover.ipynb`, what the Group 24 proposal asks for, what this run actually uses, and the reason for any difference. The notebook carries the same table in the markdown cell right below `Config`.
 
 Reference run for "proposal": `Group24_Madhab_and_Paras.docx`, §4.2–4.5 (O1–O4, H1–H3).
 

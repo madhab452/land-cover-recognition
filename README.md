@@ -43,7 +43,7 @@ The data is **not** in this repository. BigEarthNet v2.0 is released under CDLA-
 
 ## How to run
 
-The whole experiment is one notebook: [`artifacts/land_cover.ipynb`](artifacts/land_cover.ipynb). All settings are in the `Config` cell. `SETTINGS.md` explains each value.
+The whole experiment is one notebook: [`land_cover.ipynb`](land_cover.ipynb). All settings are in the `Config` cell. `SETTINGS.md` explains each value.
 
 Main settings:
 
@@ -56,7 +56,7 @@ Main settings:
 
 ### On Kaggle
 
-1. Create a notebook from `artifacts/land_cover.ipynb`, turn on GPU and internet. **Check that the log prints `Device: cuda`.** Our Kaggle runs (v15 and others) printed `Device: cpu` even though the metadata asked for a GPU, so they ran on the CPU.
+1. Create a notebook from `land_cover.ipynb`, turn on GPU and internet. **Check that the log prints `Device: cuda`.** Our Kaggle runs (v15 and others) printed `Device: cpu` even though the metadata asked for a GPU, so they ran on the CPU.
 2. Attach the dataset `madhab452/ben-v2-20pct-packed`.
 3. Run all cells. Output goes to `/kaggle/working/artifacts`.
 
@@ -68,7 +68,7 @@ Main settings:
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 # put the packed archive in data_20pct/ (see packaging/README.md), then:
-jupyter lab artifacts/land_cover.ipynb        # Run All
+jupyter lab land_cover.ipynb        # Run All
 ```
 
 Each local run writes to a new `artifacts-YYYY-MM-DD_HHMMSS/` folder. On a CPU, a full run on all patches takes more than a day; use a small `sample_fraction` to test (1% with 3 epochs took about 17 min on a Mac).
@@ -77,7 +77,7 @@ Each local run writes to a new `artifacts-YYYY-MM-DD_HHMMSS/` folder. On a CPU, 
 
 | Path | Contents |
 |---|---|
-| `artifacts/land_cover.ipynb` | The experiment (current notebook) |
+| `land_cover.ipynb` | The experiment (current notebook) |
 | `artifacts/vNN/` | One folder per run: notebook, small outputs (`artifacts/`), figures and a version note |
 | `proposal/` | Proposals (docx) and the script that builds the Phase 2 one |
 | `packaging/`, `tools/` | How the 20% archive was built and packed |
