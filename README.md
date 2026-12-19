@@ -83,7 +83,6 @@ Each local run writes to a new `artifacts-YYYY-MM-DD_HHMMSS/` folder. On a CPU, 
 | `packaging/`, `tools/` | How the 20% archive was built and packed |
 | `SETTINGS.md` | Every setting, the proposal value and why it differs |
 | `CHECKLIST.md` | Phase 2 checklist |
-| `follow_up_note.md` | Notes on the proposal choices |
 
 ## License
 

@@ -68,3 +68,6 @@ artifacts/*/artifacts/*.ipynb
 *.pt
 *.pth
 Thumbs.db
+
+# Personal notes (kept locally, not published)
+follow_up_note.md
