@@ -26,7 +26,7 @@ artifacts/sample_patch_ids.csv
 # Kaggle generated artifacts (pulled outputs / packed dataset / scratch)
 # ===========================================================================
 kaggle_output*/
-kaggle_pull/
+kaggle_pull*/
 kaggle_meta/
 
 # ===========================================================================
@@ -53,8 +53,6 @@ env/
 # ===========================================================================
 # proposal-and-presentation: track only the proposal docx
 # ===========================================================================
-proposal-and-presentation/*
-!proposal-and-presentation/Group24_Madhab_and_Paras.docx
 
 # ===========================================================================
 # Misc
@@ -66,3 +64,11 @@ versions/**/artifacts/runs/
 versions/**/artifacts/*.npy
 versions/**/artifacts/sample_patch_ids.csv
 versions/**/artifacts/*.ipynb
+
+# ===========================================================================
+# Local tool state and model weights (never commit)
+# ===========================================================================
+.claude/
+*.pt
+*.pth
+Thumbs.db
