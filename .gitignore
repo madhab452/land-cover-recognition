@@ -1,0 +1,68 @@
+# ===========================================================================
+# Data — never commit (23 GB archive + derived binaries)
+# ===========================================================================
+data/
+data_*/
+*.npy
+*.npy.zst
+*.lmdb
+
+# ===========================================================================
+# Derived metadata / LMDB index (regenerate with tools/build_subset_local.py)
+# ===========================================================================
+meta/*.parquet
+meta/lmdb_tree/pages.bin
+
+# ===========================================================================
+# Model checkpoints + run outputs (large, regenerable; keep small reports)
+# ===========================================================================
+artifacts/runs/
+artifacts-*/
+artifacts/*.ipynb
+artifacts/*.npy
+artifacts/sample_patch_ids.csv
+
+# ===========================================================================
+# Kaggle generated artifacts (pulled outputs / packed dataset / scratch)
+# ===========================================================================
+kaggle_output*/
+kaggle_pull/
+kaggle_meta/
+
+# ===========================================================================
+# Python
+# ===========================================================================
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===========================================================================
+# OS / editors
+# ===========================================================================
+.DS_Store
+.idea/
+.vscode/
+
+# ===========================================================================
+# proposal-and-presentation: track only the proposal docx
+# ===========================================================================
+proposal-and-presentation/*
+!proposal-and-presentation/Group24_Madhab_and_Paras.docx
+
+# ===========================================================================
+# Misc
+# ===========================================================================
+*.log
+
+# Per-version outputs: keep small reports, never checkpoints or arrays
+versions/**/artifacts/runs/
+versions/**/artifacts/*.npy
+versions/**/artifacts/sample_patch_ids.csv
+versions/**/artifacts/*.ipynb

@@ -1,0 +1,17 @@
+# Versions the notebook was run with (local Mac CPU, Python 3.14).
+# Kaggle notebooks already ship compatible versions of all of these.
+torch>=2.15
+torchvision>=0.29
+numpy>=2.5
+pandas>=3.1
+pyarrow>=26
+scikit-learn>=1.9
+scipy>=1.18
+matplotlib>=3.11
+zstandard>=0.26
+tabulate>=0.10
+tqdm>=4.70
+# to run the notebook
+jupyterlab>=4.6
+ipykernel>=7.4
+nbconvert>=7.17

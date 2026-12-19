@@ -1,0 +1,10 @@
+{
+  "title": "BigEarthNet v2.0 - 20 percent stratified sample (S1+S2, packed)",
+  "id": "madhab452/ben-v2-20pct-packed",
+  "licenses": [
+    {
+      "name": "CDLA-Permissive-1.0"
+    }
+  ],
+  "description": "20 % stratified sample of BigEarthNet v2.0 (reBEN), official train/validation/test split preserved, repacked as zstd-compressed numpy arrays. Derived from hackelle/BigEarthNetV2-LMDB; same patches and labels as the official release. See README.md for provenance and verification."
+}

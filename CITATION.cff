@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Land-Cover Recognition When Optical Imagery Is Unavailable: Radar-Only, Optical-Only and Fused CNNs on BigEarthNet v2.0"
+type: software
+authors:
+  - family-names: Acharya
+    given-names: Madhab
+  - family-names: Ayer
+    given-names: Paras
+repository-code: "https://github.com/madhab452/land-cover-recognition"
+license: MIT
+version: "1.0"
+date-released: "2026-12-19"
+keywords:
+  - remote sensing
+  - Sentinel-1
+  - Sentinel-2
+  - BigEarthNet
+  - CNN
+  - land-cover classification

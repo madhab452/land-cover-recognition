@@ -1,0 +1,424 @@
+{
+  "config": {
+    "data_root": "/Users/madhab/Code/potsdam/jupiter/land-cover/data_20pct",
+    "sample_fraction": 1.0,
+    "archive_fraction": 0.2,
+    "verify_files": "probe",
+    "sensors": [
+      "optical",
+      "radar",
+      "fused"
+    ],
+    "seeds": [
+      42
+    ],
+    "epochs": 3,
+    "batch_size": 32,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "lr_patience": 3,
+    "early_stopping_patience": 7,
+    "pretrained": true,
+    "threshold": 0.5,
+    "num_workers": 0,
+    "stats_max_samples": 512,
+    "bootstrap_n": 1000,
+    "resume": true,
+    "resume_from": null,
+    "max_train": null,
+    "max_val": null,
+    "max_test": null,
+    "mixed_precision": true,
+    "artifacts_dir": "artifacts"
+  },
+  "demo": false,
+  "overall_mean": {
+    "optical": {
+      "micro_f1": 0.716243,
+      "macro_f1": 0.562103,
+      "mAP": 0.637939
+    },
+    "radar": {
+      "micro_f1": 0.638018,
+      "macro_f1": 0.473756,
+      "mAP": 0.575341
+    },
+    "fused": {
+      "micro_f1": 0.718213,
+      "macro_f1": 0.55584,
+      "mAP": 0.65239
+    }
+  },
+  "overall_std": {
+    "optical": {
+      "micro_f1": 0.0,
+      "macro_f1": 0.0,
+      "mAP": 0.0
+    },
+    "radar": {
+      "micro_f1": 0.0,
+      "macro_f1": 0.0,
+      "mAP": 0.0
+    },
+    "fused": {
+      "micro_f1": 0.0,
+      "macro_f1": 0.0,
+      "mAP": 0.0
+    }
+  },
+  "bootstrap_ci": [
+    {
+      "model": "Optical (S2)",
+      "micro_f1": 0.716243,
+      "micro_lo": 0.713607,
+      "micro_hi": 0.718764,
+      "macro_f1": 0.562103,
+      "macro_lo": 0.553903,
+      "macro_hi": 0.57227,
+      "mAP": 0.637939
+    },
+    {
+      "model": "Radar (S1)",
+      "micro_f1": 0.638018,
+      "micro_lo": 0.634948,
+      "micro_hi": 0.641038,
+      "macro_f1": 0.473756,
+      "macro_lo": 0.468687,
+      "macro_hi": 0.478312,
+      "mAP": 0.575341
+    },
+    {
+      "model": "Fused (S1+S2)",
+      "micro_f1": 0.718213,
+      "micro_lo": 0.715406,
+      "micro_hi": 0.720904,
+      "macro_f1": 0.55584,
+      "macro_lo": 0.545629,
+      "macro_hi": 0.566494,
+      "mAP": 0.65239
+    }
+  ],
+  "paired_differences": {
+    "optical_minus_radar": {
+      "micro": {
+        "delta": 0.07822559894820358,
+        "lo": 0.0751715098721529,
+        "hi": 0.08120671665534755
+      },
+      "macro": {
+        "delta": 0.08834653450086238,
+        "lo": 0.08009580947701803,
+        "hi": 0.09855131650261946
+      }
+    },
+    "fused_minus_optical": {
+      "micro": {
+        "delta": 0.001970226428374744,
+        "lo": -0.0002047235723626639,
+        "hi": 0.0043347787568086315
+      },
+      "macro": {
+        "delta": -0.006262641987300106,
+        "lo": -0.013296445039352584,
+        "hi": 0.003540717402843609
+      }
+    },
+    "fused_minus_radar": {
+      "micro": {
+        "delta": 0.08019582537657832,
+        "lo": 0.07738581298761836,
+        "hi": 0.08296773827188571
+      },
+      "macro": {
+        "delta": 0.08208389251356228,
+        "lo": 0.07149465181159574,
+        "hi": 0.09361679336637375
+      }
+    }
+  },
+  "class_sensor_loss": [
+    {
+      "class": "Permanent crops",
+      "support": 1126.0,
+      "f1_optical": 0.36209,
+      "f1_radar": 0.090238,
+      "f1_fused": 0.46244,
+      "ap_optical": 0.426933,
+      "ap_radar": 0.263161,
+      "ap_fused": 0.49081,
+      "loss_without_optical": 0.372202,
+      "loss_without_radar": 0.10035,
+      "rank_without_optical": 1,
+      "rank_without_radar": 1
+    },
+    {
+      "class": "Land principally occupied by agriculture, with significant areas of natural vegetation",
+      "support": 5983.0,
+      "f1_optical": 0.584023,
+      "f1_radar": 0.381078,
+      "f1_fused": 0.5809,
+      "ap_optical": 0.673434,
+      "ap_radar": 0.586648,
+      "ap_fused": 0.671073,
+      "loss_without_optical": 0.199822,
+      "loss_without_radar": -0.003123,
+      "rank_without_optical": 2,
+      "rank_without_radar": 12
+    },
+    {
+      "class": "Moors, heathland and sclerophyllous vegetation",
+      "support": 757.0,
+      "f1_optical": 0.403687,
+      "f1_radar": 0.151482,
+      "f1_fused": 0.311412,
+      "ap_optical": 0.539944,
+      "ap_radar": 0.350761,
+      "ap_fused": 0.477921,
+      "loss_without_optical": 0.15993,
+      "loss_without_radar": -0.092275,
+      "rank_without_optical": 3,
+      "rank_without_radar": 18
+    },
+    {
+      "class": "Broad-leaved forest",
+      "support": 7305.0,
+      "f1_optical": 0.728531,
+      "f1_radar": 0.5771,
+      "f1_fused": 0.73299,
+      "ap_optical": 0.829367,
+      "ap_radar": 0.706685,
+      "ap_fused": 0.831226,
+      "loss_without_optical": 0.15589,
+      "loss_without_radar": 0.004459,
+      "rank_without_optical": 4,
+      "rank_without_radar": 8
+    },
+    {
+      "class": "Coastal wetlands",
+      "support": 23.0,
+      "f1_optical": 0.083333,
+      "f1_radar": 0.0,
+      "f1_fused": 0.142857,
+      "ap_optical": 0.164467,
+      "ap_radar": 0.101615,
+      "ap_fused": 0.244794,
+      "loss_without_optical": 0.142857,
+      "loss_without_radar": 0.059524,
+      "rank_without_optical": 5,
+      "rank_without_radar": 2
+    },
+    {
+      "class": "Inland wetlands",
+      "support": 899.0,
+      "f1_optical": 0.522701,
+      "f1_radar": 0.357791,
+      "f1_fused": 0.493863,
+      "ap_optical": 0.508219,
+      "ap_radar": 0.405805,
+      "ap_fused": 0.534357,
+      "loss_without_optical": 0.136072,
+      "loss_without_radar": -0.028838,
+      "rank_without_optical": 6,
+      "rank_without_radar": 15
+    },
+    {
+      "class": "Complex cultivation patterns",
+      "support": 4358.0,
+      "f1_optical": 0.597946,
+      "f1_radar": 0.433864,
+      "f1_fused": 0.540959,
+      "ap_optical": 0.62276,
+      "ap_radar": 0.584829,
+      "ap_fused": 0.619227,
+      "loss_without_optical": 0.107095,
+      "loss_without_radar": -0.056987,
+      "rank_without_optical": 7,
+      "rank_without_radar": 16
+    },
+    {
+      "class": "Arable land",
+      "support": 9939.0,
+      "f1_optical": 0.792066,
+      "f1_radar": 0.712648,
+      "f1_fused": 0.818576,
+      "ap_optical": 0.915658,
+      "ap_radar": 0.863319,
+      "ap_fused": 0.909922,
+      "loss_without_optical": 0.105928,
+      "loss_without_radar": 0.02651,
+      "rank_without_optical": 8,
+      "rank_without_radar": 4
+    },
+    {
+      "class": "Mixed forest",
+      "support": 8720.0,
+      "f1_optical": 0.77301,
+      "f1_radar": 0.69698,
+      "f1_fused": 0.78266,
+      "ap_optical": 0.862204,
+      "ap_radar": 0.799592,
+      "ap_fused": 0.861613,
+      "loss_without_optical": 0.08568,
+      "loss_without_radar": 0.00965,
+      "rank_without_optical": 9,
+      "rank_without_radar": 6
+    },
+    {
+      "class": "Coniferous forest",
+      "support": 7776.0,
+      "f1_optical": 0.83638,
+      "f1_radar": 0.777086,
+      "f1_fused": 0.83629,
+      "ap_optical": 0.914065,
+      "ap_radar": 0.852364,
+      "ap_fused": 0.915145,
+      "loss_without_optical": 0.059205,
+      "loss_without_radar": -9e-05,
+      "rank_without_optical": 10,
+      "rank_without_radar": 10
+    },
+    {
+      "class": "Transitional woodland, shrub",
+      "support": 8128.0,
+      "f1_optical": 0.584391,
+      "f1_radar": 0.580787,
+      "f1_fused": 0.623357,
+      "ap_optical": 0.739846,
+      "ap_radar": 0.666913,
+      "ap_fused": 0.732945,
+      "loss_without_optical": 0.042569,
+      "loss_without_radar": 0.038966,
+      "rank_without_optical": 11,
+      "rank_without_radar": 3
+    },
+    {
+      "class": "Pastures",
+      "support": 5410.0,
+      "f1_optical": 0.717647,
+      "f1_radar": 0.658857,
+      "f1_fused": 0.695526,
+      "ap_optical": 0.83029,
+      "ap_radar": 0.778487,
+      "ap_fused": 0.834211,
+      "loss_without_optical": 0.036669,
+      "loss_without_radar": -0.022121,
+      "rank_without_optical": 12,
+      "rank_without_radar": 14
+    },
+    {
+      "class": "Agro-forestry areas",
+      "support": 2005.0,
+      "f1_optical": 0.735402,
+      "f1_radar": 0.635453,
+      "f1_fused": 0.666069,
+      "ap_optical": 0.828389,
+      "ap_radar": 0.723803,
+      "ap_fused": 0.823827,
+      "loss_without_optical": 0.030615,
+      "loss_without_radar": -0.069333,
+      "rank_without_optical": 13,
+      "rank_without_radar": 17
+    },
+    {
+      "class": "Natural grassland and sparsely vegetated areas",
+      "support": 445.0,
+      "f1_optical": 0.16885,
+      "f1_radar": 0.148532,
+      "f1_fused": 0.16826,
+      "ap_optical": 0.157209,
+      "ap_radar": 0.169888,
+      "ap_fused": 0.270253,
+      "loss_without_optical": 0.019728,
+      "loss_without_radar": -0.00059,
+      "rank_without_optical": 14,
+      "rank_without_radar": 11
+    },
+    {
+      "class": "Marine waters",
+      "support": 2370.0,
+      "f1_optical": 0.945041,
+      "f1_radar": 0.936397,
+      "f1_fused": 0.950895,
+      "ap_optical": 0.986861,
+      "ap_radar": 0.983478,
+      "ap_fused": 0.982525,
+      "loss_without_optical": 0.014498,
+      "loss_without_radar": 0.005854,
+      "rank_without_optical": 15,
+      "rank_without_radar": 7
+    },
+    {
+      "class": "Inland waters",
+      "support": 3370.0,
+      "f1_optical": 0.805249,
+      "f1_radar": 0.784502,
+      "f1_fused": 0.787265,
+      "ap_optical": 0.883109,
+      "ap_radar": 0.87147,
+      "ap_fused": 0.872436,
+      "loss_without_optical": 0.002763,
+      "loss_without_radar": -0.017984,
+      "rank_without_optical": 16,
+      "rank_without_radar": 13
+    },
+    {
+      "class": "Beaches, dunes, sands",
+      "support": 30.0,
+      "f1_optical": 0.0,
+      "f1_radar": 0.0,
+      "f1_fused": 0.0,
+      "ap_optical": 0.029472,
+      "ap_radar": 0.007759,
+      "ap_fused": 0.095181,
+      "loss_without_optical": 0.0,
+      "loss_without_radar": 0.0,
+      "rank_without_optical": 17,
+      "rank_without_radar": 9
+    },
+    {
+      "class": "Industrial or commercial units",
+      "support": 403.0,
+      "f1_optical": 0.335849,
+      "f1_radar": 0.406957,
+      "f1_fused": 0.360294,
+      "ap_optical": 0.413918,
+      "ap_radar": 0.43095,
+      "ap_fused": 0.431489,
+      "loss_without_optical": -0.046662,
+      "loss_without_radar": 0.024445,
+      "rank_without_optical": 18,
+      "rank_without_radar": 5
+    },
+    {
+      "class": "Urban fabric",
+      "support": 2554.0,
+      "f1_optical": 0.703759,
+      "f1_radar": 0.67162,
+      "f1_fused": 0.606352,
+      "ap_optical": 0.794696,
+      "ap_radar": 0.783961,
+      "ap_fused": 0.796461,
+      "loss_without_optical": -0.065269,
+      "loss_without_radar": -0.097408,
+      "rank_without_optical": 19,
+      "rank_without_radar": 19
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis": "H1: optical-only > radar-only",
+      "evidence": "macro-F1 \u0394 = +0.0883 [+0.0801, +0.0986]",
+      "supported": true
+    },
+    {
+      "hypothesis": "H2: fused > both single sensors",
+      "evidence": "vs optical \u0394 = -0.0063 [-0.0133, +0.0035]; vs radar \u0394 = +0.0821 [+0.0715, +0.0936]",
+      "supported": false
+    },
+    {
+      "hypothesis": "H3: crops/pasture/shrub most hurt, water/built-up least hurt by missing optical",
+      "evidence": "top-5 hits: Permanent crops; most robust hits: Industrial or commercial units, Inland waters, Urban fabric",
+      "supported": false
+    }
+  ]
+}

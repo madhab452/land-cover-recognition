@@ -1,0 +1,4 @@
+hypothesis,evidence,supported,verdict
+H1: optical-only > radar-only,"macro-F1 Δ = +0.0741 [+0.0617, +0.0864]",True,supported
+H2: fused > both single sensors,"vs optical Δ = -0.0038 [-0.0121, +0.0072]; vs radar Δ = +0.0703 [+0.0558, +0.0840]",False,not supported
+"H3: crops/pasture/shrub most hurt, water/built-up least hurt by missing optical","top-5 hits: Pastures, Permanent crops; most robust hits: Industrial or commercial units, Marine waters, Urban fabric",False,not supported
