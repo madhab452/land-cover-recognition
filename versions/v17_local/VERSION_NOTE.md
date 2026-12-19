@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Matching Kaggle version | 17 (pushed 2026-12-19 with the same notebook; its output is not here yet) |
+| Matching Kaggle version | [17](../v17/VERSION_NOTE.md) (same notebook, same 960 patches); side by side in [`COMPARISON.md`](COMPARISON.md) |
 | Run date | 2026-12-19, started 19:03, about 17 min including analysis |
 | Hardware | Local Mac CPU, no data workers |
 | Notebook | `land_cover.ipynb` in this folder, with the outputs of this run |
@@ -62,4 +62,4 @@ Hypothesis scorecard (95% bootstrap intervals over 240 test patches):
 
 ## Next version
 
-Compare with Kaggle v17 (same notebook, GPU) once it finishes. Then raise `sample_fraction`, `epochs` and `seeds` step by step.
+Kaggle v17 ran the same notebook (also on a CPU). See [`COMPARISON.md`](COMPARISON.md). Then raise `sample_fraction`, `epochs` and `seeds` step by step.

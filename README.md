@@ -21,7 +21,7 @@ What is not done yet: the custom CNN trained from scratch, confusion matrices, c
 
 ## Results so far (pilot)
 
-Kaggle version 15: ResNet-50, all 96,007 patches, 1 seed, 3 epochs, test set of 23,965 patches.
+Kaggle version 15 (ran on CPU): ResNet-50, all 96,007 patches, 1 seed, 3 epochs, test set of 23,965 patches.
 
 | Input | Micro-F1 | Macro-F1 | mAP |
 |---|---|---|---|
@@ -54,9 +54,9 @@ Main settings:
 | `epochs` | Maximum epochs (early stopping after 7 without gain) |
 | `batch_size` | 128 on GPU, 32 on CPU |
 
-### On Kaggle (recommended, GPU)
+### On Kaggle
 
-1. Create a notebook from `land_cover.ipynb`, turn on GPU and internet.
+1. Create a notebook from `land_cover.ipynb`, turn on GPU and internet. **Check that the log prints `Device: cuda`.** Our runs v14, v15 and v17 printed `Device: cpu` even though the metadata asked for a GPU, so they ran on the CPU.
 2. Attach the dataset `madhab452/ben-v2-20pct-packed`.
 3. Run all cells. Output goes to `/kaggle/working/artifacts`.
 

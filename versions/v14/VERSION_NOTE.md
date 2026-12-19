@@ -4,7 +4,7 @@
 |---|---|
 | Kaggle notebook version | 14 (`madhab452/land-cover-recognition-without-optical-imagery`) |
 | Run date | Not recorded. The output files are time-stamped 2026-12-10 08:15 |
-| Hardware | Kaggle NVIDIA T4 GPU, mixed precision, 4 data workers |
+| Hardware | Kaggle CPU, 4 data workers. The log says `Device: cpu` (PyTorch 2.11.0+cpu); no GPU was used. Mixed precision is a no-op on CPU |
 | Total run time | 37,232 s (10.3 h), from the Kaggle log |
 | Notebook | `land_cover.ipynb` in this folder (the exact Kaggle v14 source) |
 | Output | `artifacts/` in this folder |
@@ -12,7 +12,7 @@
 
 ## Goal of this version
 
-Run the full experiment once on every patch of the 20% archive, on a Kaggle GPU: ResNet-50 on optical, radar and fused inputs. This is the first run of the whole pipeline on all 96,007 patches.
+Run the full experiment once on every patch of the 20% archive, on Kaggle (CPU): ResNet-50 on optical, radar and fused inputs. This is the first run of the whole pipeline on all 96,007 patches.
 
 ## What changed from the previous version
 

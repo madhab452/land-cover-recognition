@@ -4,7 +4,7 @@
 |---|---|
 | Kaggle notebook version | 15 (`madhab452/land-cover-recognition-without-optical-imagery`) |
 | Run date | Not recorded. The output files are time-stamped 2026-12-11 09:02; pulled and pushed to GitHub on 2026-12-19 |
-| Hardware | Kaggle NVIDIA T4 GPU, mixed precision, 4 data workers |
+| Hardware | Kaggle CPU, 4 data workers. The log says `Device: cpu` (PyTorch 2.11.0+cpu); no GPU was used. Mixed precision is a no-op on CPU |
 | Notebook | `land_cover.ipynb` in this folder (the exact Kaggle v15 source) |
 | Output | `artifacts/` in this folder (figures, CSVs, `metrics.json`, `RESULTS.md`) |
 | Local run of the same experiment | [`../v15_local/`](../v15_local/VERSION_NOTE.md); side by side in [`../v15_local/COMPARISON.md`](../v15_local/COMPARISON.md) |
@@ -69,4 +69,4 @@ Radar reached its best epoch at 2, not 3.
 
 ## Next version
 
-v16: `seeds = (42, 1337, 2026)`, `epochs = 30`, `batch_size = 128` on GPU. Then per-class validation thresholds and `pos_weight` (see `todo_note.pdf`).
+v16 (cancelled): `seeds = (42, 1337, 2026)`, `epochs = 30`, `batch_size = 128`, planned for a GPU. The times in this note are CPU times, so a real GPU should be much faster. First make sure the GPU is actually used. Then per-class validation thresholds and `pos_weight` (see `todo_note.pdf`).

@@ -31,8 +31,8 @@ Hypothesis scorecard: H1 supported (macro-F1 +0.0883, interval [+0.0801, +0.0986
 
 ## What we learned
 
-- The CPU run and the Kaggle GPU runs agree on the ranking (optical close to fused, radar clearly lower), but the numbers differ slightly. The runs use different hardware and mixed-precision paths, so they are not bit-for-bit repeatable.
-- A GPU is about 2 to 4 times faster than this CPU for the same work (v15 took 9.2 h in total for the three inputs).
+- The Mac run and the Kaggle run (also on a CPU) agree on the ranking (optical close to fused, radar clearly lower), but the numbers differ slightly. The runs use different hardware and mixed-precision paths, so they are not bit-for-bit repeatable.
+- The Kaggle CPU was 2.8 times faster than this Mac for the same work in total (9.2 h against 26.1 h), and 4 times faster for the fused input. Neither run used a GPU.
 
 ## Known limits
 

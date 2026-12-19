@@ -1,10 +1,10 @@
-# v15 (Kaggle GPU) vs v15_local (Mac CPU)
+# v15 (Kaggle CPU) vs v15_local (Mac CPU)
 
 Both runs use the same experiment: ResNet-50 with ImageNet weights, all 96,007 patches (47,573 / 24,469 / 23,965), seed 42, 3 epochs, batch size 32, AdamW lr 1e-3, threshold 0.5.
 
 | | Kaggle (v15) | Local |
 |---|---|---|
-| Hardware | NVIDIA T4 GPU, 4 data workers | Mac CPU, 0 data workers |
+| Hardware | Kaggle CPU (log: `Device: cpu`), 4 data workers | Mac CPU, 0 data workers |
 | Output | `../v15/artifacts/` | `artifacts/` (this folder) |
 | Notes | `../v15/VERSION_NOTE.md` | `VERSION_NOTE.md` (this folder) |
 
