@@ -6,12 +6,11 @@ One folder per run. Each folder holds the notebook that ran, the small outputs, 
 
 | Version | Setting | Micro-F1 (optical / radar / fused) | Note |
 |---|---|---|---|
-| [v14](v14/VERSION_NOTE.md) | ResNet-50, all 96,007 patches, 1 seed, 3 epochs, Kaggle CPU | 0.7228 / 0.6589 / 0.7243 | Run before v15. Same scores as v15. Not on `main`. |
 | [v15](v15/VERSION_NOTE.md) | ResNet-50, all 96,007 patches, 1 seed, 3 epochs, Kaggle CPU | 0.7228 / 0.6589 / 0.7243 | Pilot. Released as `v15`. |
 | [v15_local](v15_local/VERSION_NOTE.md) | same experiment, Mac CPU | 0.7162 / 0.6380 / 0.7182 | Local run. [Compared with v15](v15_local/COMPARISON.md). |
 | [v17](v17/VERSION_NOTE.md) | 1% of archive (960 patches), 1 seed, 3 epochs, Kaggle CPU | 0.5326 / 0.4545 / 0.5257 | Test of the `sample_fraction` setting. Not on `main`. |
 
-This is the `v17-comparison` branch (a draft PR, for reference only). It has the runs that were removed from `main`: v14 and v17. v16 was cancelled before it finished.
+This is the `v17-comparison` branch (a draft PR, for reference only). It has the runs that were removed from `main`: v17. v16 was cancelled before it finished.
 
 ## How to add a version
 
