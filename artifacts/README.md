@@ -1,4 +1,6 @@
-# Versions
+# Versions (the `artifacts/` folder)
+
+`land_cover.ipynb` here is the current notebook. Each `vNN` folder below is one run.
 
 One folder per run. Each folder holds the notebook that ran, the small outputs, and a `VERSION_NOTE.md` that says what we did and what we learned.
 
@@ -12,7 +14,7 @@ Other runs (the 1% test run `v17` / `v17_local` and a Kaggle-vs-local comparison
 ## How to add a version
 
 1. `kaggle kernels output <owner>/<kernel>/<N> -p <tmp>` and `kaggle kernels pull <owner>/<kernel>/<N> -p <tmp> -m`.
-2. Create `versions/vNN/`. Copy in the pulled notebook as `land_cover.ipynb` and `kernel-metadata.json`.
-3. Copy the output to `versions/vNN/artifacts/`. Leave out `runs/`, `*.npy` and `sample_patch_ids.csv` (they are large and git-ignored).
-4. Copy `_TEMPLATE.md` to `versions/vNN/VERSION_NOTE.md` and fill it in.
+2. Create `artifacts/vNN/`. Copy in the pulled notebook as `land_cover.ipynb` and `kernel-metadata.json`.
+3. Copy the output to `artifacts/vNN/artifacts/`. Leave out `runs/`, `*.npy` and `sample_patch_ids.csv` (they are large and git-ignored).
+4. Copy `_TEMPLATE.md` to `artifacts/vNN/VERSION_NOTE.md` and fill it in.
 5. Add a row to the table above.

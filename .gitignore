@@ -16,11 +16,7 @@ meta/lmdb_tree/pages.bin
 # ===========================================================================
 # Model checkpoints + run outputs (large, regenerable; keep small reports)
 # ===========================================================================
-artifacts/runs/
 artifacts-*/
-artifacts/*.ipynb
-artifacts/*.npy
-artifacts/sample_patch_ids.csv
 
 # ===========================================================================
 # Kaggle generated artifacts (pulled outputs / packed dataset / scratch)
@@ -60,10 +56,10 @@ env/
 *.log
 
 # Per-version outputs: keep small reports, never checkpoints or arrays
-versions/**/artifacts/runs/
-versions/**/artifacts/*.npy
-versions/**/artifacts/sample_patch_ids.csv
-versions/**/artifacts/*.ipynb
+artifacts/*/artifacts/runs/
+artifacts/*/artifacts/*.npy
+artifacts/*/artifacts/sample_patch_ids.csv
+artifacts/*/artifacts/*.ipynb
 
 # ===========================================================================
 # Local tool state and model weights (never commit)

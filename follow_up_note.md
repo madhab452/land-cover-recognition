@@ -17,7 +17,7 @@ The brief says you may update the Advanced Research Methodologies proposal. Keep
 
 ## 3. Why the code section says "still to do"
 
-The proposal describes the plan. The notebook does not do all of it yet. I checked `land_cover.ipynb` and `versions/v15/artifacts/`. These items are not in the notebook:
+The proposal describes the plan. The notebook does not do all of it yet. I checked `land_cover.ipynb` and `artifacts/v15/artifacts/`. These items are not in the notebook:
 
 - custom CNN
 - confusion matrix

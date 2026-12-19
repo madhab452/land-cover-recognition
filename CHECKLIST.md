@@ -7,7 +7,7 @@ Submission title: `Phase 2 - Proposal and Code Implementation - <Your Name>`
 
 Tick a box when the item is done and checked. `[x]` = already true today (19 Dec 2026).
 
-Version history and what each run did: `versions/README.md`.
+Version history and what each run did: `artifacts/README.md`.
 
 ## A. Proposal document (`proposal/proposal_pm.docx`)
 
@@ -24,13 +24,13 @@ Version history and what each run did: `versions/README.md`.
 - [x] Transfer-learning model
 - [x] Evaluation metrics
 - [x] Expected figures and tables
-- [ ] Read it once; check the numbers against `versions/<latest>/artifacts/` after the final run
+- [ ] Read it once; check the numbers against `artifacts/<latest>/artifacts/` after the final run
 - [x] Pilot scores (Table 3) updated to Kaggle v15 and labelled "pilot"
 - [ ] After the final run: replace Table 3 with the final scores
 - [ ] Fill in the Zenodo DOI and the public Kaggle notebook link
 - [ ] Export to PDF and check the layout
 
-## B. Code (`land_cover.ipynb`)
+## B. Code (`artifacts/land_cover.ipynb`)
 
 Already in the notebook:
 
@@ -41,7 +41,7 @@ Already in the notebook:
 - [x] Model training (ResNet-50, optical / radar / fused)
 - [x] Model evaluation (micro-F1, macro-F1, mAP, bootstrap CIs)
 - [x] Accuracy / loss curves (`03_training_curves.png`)
-- [x] Saving figures to `artifacts/figures/` (kept per version in `versions/vNN/artifacts/figures/`)
+- [x] Saving figures to `artifacts/figures/` (kept per version in `artifacts/vNN/artifacts/figures/`)
 - [x] Comments and section explanations
 
 Still to do:
@@ -55,7 +55,7 @@ Still to do:
 - [ ] Extras: ROC curves, Grad-CAM maps, error analysis
 - [ ] Notebook runs top to bottom on Kaggle with no manual edits
 - [ ] Clear outputs of old runs, then re-run so figures match the code
-- [ ] Keep `kaggle_push/land_cover.ipynb` in sync with `land_cover.ipynb`
+- [ ] Keep `kaggle_push/land_cover.ipynb` in sync with `artifacts/land_cover.ipynb`
 
 ## C. Front end (SE students only)
 
@@ -73,7 +73,7 @@ Still to do:
 - [x] `LICENSE` (code), and a note that the data is CDLA-Permissive-1.0
 - [x] `requirements.txt` (or `environment.yml`) with versions
 - [x] `CITATION.cff` (needed for a clean Zenodo record)
-- [x] Output figures committed (`versions/v15/artifacts/figures/`)
+- [x] Output figures committed (`artifacts/v15/artifacts/figures/`)
 - [x] Proposal committed (`proposal/`)
 - [x] Notebook, `tools/`, `SETTINGS.md` committed; large data and checkpoints stay ignored
 - [x] Tag a release, for example `v1.0`
