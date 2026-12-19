@@ -16,17 +16,13 @@ meta/lmdb_tree/pages.bin
 # ===========================================================================
 # Model checkpoints + run outputs (large, regenerable; keep small reports)
 # ===========================================================================
-artifacts/runs/
 artifacts-*/
-artifacts/*.ipynb
-artifacts/*.npy
-artifacts/sample_patch_ids.csv
 
 # ===========================================================================
 # Kaggle generated artifacts (pulled outputs / packed dataset / scratch)
 # ===========================================================================
 kaggle_output*/
-kaggle_pull/
+kaggle_pull*/
 kaggle_meta/
 
 # ===========================================================================
@@ -53,8 +49,6 @@ env/
 # ===========================================================================
 # proposal-and-presentation: track only the proposal docx
 # ===========================================================================
-proposal-and-presentation/*
-!proposal-and-presentation/Group24_Madhab_and_Paras.docx
 
 # ===========================================================================
 # Misc
@@ -62,7 +56,15 @@ proposal-and-presentation/*
 *.log
 
 # Per-version outputs: keep small reports, never checkpoints or arrays
-versions/**/artifacts/runs/
-versions/**/artifacts/*.npy
-versions/**/artifacts/sample_patch_ids.csv
-versions/**/artifacts/*.ipynb
+artifacts/*/artifacts/runs/
+artifacts/*/artifacts/*.npy
+artifacts/*/artifacts/sample_patch_ids.csv
+artifacts/*/artifacts/*.ipynb
+
+# ===========================================================================
+# Local tool state and model weights (never commit)
+# ===========================================================================
+.claude/
+*.pt
+*.pth
+Thumbs.db

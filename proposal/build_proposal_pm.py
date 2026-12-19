@@ -134,7 +134,7 @@ def table(header, rows, widths=None, size=9.5, right_cols=()):
 
 # ---------------------------------------------------------------- data
 counts = []
-with open(ROOT / "versions" / "v15" / "artifacts" / "class_counts_by_split.csv", newline="") as f:
+with open(ROOT / "artifacts" / "v15" / "artifacts" / "class_counts_by_split.csv", newline="") as f:
     for row in csv.DictReader(f):
         counts.append(row)
 total_row = counts.pop()  # the TOTAL line
@@ -284,7 +284,7 @@ rows.append(["Total label occurrences", f'{int(total_row["train"]):,}', f'{int(t
              f'{int(total_row["test"]):,}'])
 table(["Class", "Train", "Validation", "Test"], rows, widths=[290, 60, 60, 60], right_cols=(1, 2, 3))
 caption("Table 2. Patches per class and split in the 20% sample "
-        "(source: versions/v15/artifacts/class_counts_by_split.csv).")
+        "(source: artifacts/v15/artifacts/class_counts_by_split.csv).")
 para(
     "Because of this imbalance, we report macro-F1 and per-class scores next to "
     "micro-F1. Rare classes, for example Coastal wetlands (23 test patches) and "
@@ -326,7 +326,7 @@ table(
     right_cols=(1, 2, 3),
 )
 caption("Table 3. Pilot scores (ResNet-50, 1 seed, 3 epochs, Kaggle version 15). "
-        "Not final results. Source: versions/v15/artifacts/RESULTS.md.")
+        "Not final results. Source: artifacts/v15/artifacts/RESULTS.md.")
 para("In the pilot, optical beats radar (H1). Fused is only slightly above optical "
      "on micro-F1 and not above it on macro-F1 or mAP, so H2 is not yet clear. We expect the "
      "following from the full runs (30 epochs, 3 seeds, GPU):")
@@ -397,7 +397,7 @@ para(
     "last layer is replaced with 19 outputs. All layers are fine-tuned. We chose "
     "ResNet-50 because the BigEarthNet v2.0 authors also use it, so our scores "
     "can be checked against theirs. This model is already implemented in our "
-    "notebook (land_cover.ipynb)."
+    "notebook (artifacts/land_cover.ipynb)."
 )
 h2("4.7 Training Setup")
 table(
@@ -468,7 +468,7 @@ caption("Table 5. Planned figures (F) and tables (T). All figures are saved to a
 # ---------------------------------------------------------------- 6
 h1("6. Code and Repository Plan")
 para("The code follows this proposal and runs top to bottom in one notebook "
-     "(land_cover.ipynb). The notebook covers:")
+     "(artifacts/land_cover.ipynb). The notebook covers:")
 bullets([
     "dataset loading, preprocessing, normalisation and the train / validation / test split;",
     "augmentation, model definitions (custom CNN and ResNet-50) and training;",

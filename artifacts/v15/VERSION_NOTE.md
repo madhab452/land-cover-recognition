@@ -16,14 +16,14 @@ Run the full experiment once on every patch of the 20% archive: ResNet-50 on opt
 
 ## What changed from the previous version
 
-Compared with [v14](../v14/VERSION_NOTE.md), the experiment setting is the same (1 seed, 3 epochs, batch 32). The notebook code was cleaned up:
+Compared with the run before it (Kaggle v14, not kept here), the experiment setting is the same (1 seed, 3 epochs, batch 32). The notebook code was cleaned up:
 
 - removed `sample_fraction` and `archive_fraction`; the notebook always uses the full archive;
 - removed `max_train`, `max_val` and `max_test`;
 - removed the 600-patch probe references;
 - each local run now gets its own timestamped artifacts folder.
 
-All scores (micro-F1, macro-F1, mAP) and best epochs are identical to v14. Only the training times differ.
+All scores (micro-F1, macro-F1, mAP) and best epochs are identical to the previous run (v14). Only the training times differ.
 
 ## Settings
 
@@ -69,4 +69,4 @@ Radar reached its best epoch at 2, not 3.
 
 ## Next version
 
-v16 (cancelled): `seeds = (42, 1337, 2026)`, `epochs = 30`, `batch_size = 128`, planned for a GPU. The times in this note are CPU times, so a real GPU should be much faster. First make sure the GPU is actually used. Then per-class validation thresholds and `pos_weight` (see `todo_note.pdf`).
+Raise epochs and seeds, and make sure the GPU is really used first (this run logged `Device: cpu`). The notebook now has a `sample_fraction` setting (1.0 = all patches, the setting of this run).

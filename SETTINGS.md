@@ -1,6 +1,6 @@
 # Setting values and why
 
-Every number in the **Configuration** cell of `land_cover.ipynb`, what the Group 24 proposal asks for, what this run actually uses, and the reason for any difference. The notebook carries the same table in the markdown cell right below `Config`.
+Every number in the **Configuration** cell of `artifacts/land_cover.ipynb`, what the Group 24 proposal asks for, what this run actually uses, and the reason for any difference. The notebook carries the same table in the markdown cell right below `Config`.
 
 Reference run for "proposal": `Group24_Madhab_and_Paras.docx`, §4.2–4.5 (O1–O4, H1–H3).
 
@@ -9,6 +9,7 @@ Reference run for "proposal": `Group24_Madhab_and_Paras.docx`, §4.2–4.5 (O1�
 | `data_root` | `data_20pct` | official BigEarthNet v2.0 tree | The real 20 % sample: 96,007 patches, 19/19 classes, 47,573 / 24,469 / 23,965 by split. Built from the HuggingFace LMDB mirror by reading only the overflow pages of the sampled keys (see *Where the data comes from*). Same patches, labels and official split as the release; packed as `.npy.zst` because that is what the Kaggle builder emits and it reads far faster than 1.15M GeoTIFFs. |
 | `verify_files` | `"probe"` | — | Legacy name. Key presence is verified at load time against the archive index, which catches a missing `s1`/`s2` entry before training and costs one pass. |
 | `sensors` | `optical`, `radar`, `fused` | same three arms | The three arms *are* the experiment (RQ1, RQ2, H1–H3). They share architecture, split, seeds and schedule, so any difference is attributable to the sensor. |
+| `sample_fraction` | `1.0` | all 96,007 patches of the 20 % archive | Share of the archive that is used, `1.0` = all. A smaller value (for example `0.01`) draws a stratified subset (by split and rarest class, at least one patch per cell, official split kept) so a test run takes minutes. At `1.0` the code path is the same as in the runs before this setting existed (v14, v15). `sample_seed` (`42`) fixes the subset. |
 | `seeds` | `(42,)` | 3 seeds (O2) | **The cut that makes full data affordable:** one seed over all 96,007 patches is 12.6 h; three seeds are 38 h. The analysis averages over whatever seeds exist, so adding `1337, 2026` later needs no other change. Consequence to state in the report: patch-level bootstrap CIs only, no seed-to-seed variance. Seed 42 is also the sampling seed, so data selection is untouched. |
 | `epochs` | `3` | `30` + early stopping | **The deliberate cut.** CPU-only, and three epochs over the full archive already cost ~3.8 h per arm. They cannot show convergence, but they do show the ranking on the full archive. Absolute scores from this setting are still not reportable. |
 | `batch_size` | `32` | `128` | Kept at 32 to stay well inside 32 GB of RAM; on the full archive that is 1,487 steps/epoch. Batch 64 measured ~10 % faster per patch; 128 is the GPU setting. |

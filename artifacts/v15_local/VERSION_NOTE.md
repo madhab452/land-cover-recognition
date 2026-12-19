@@ -17,7 +17,7 @@ Run the whole experiment once on every patch of the 20% archive: ResNet-50 on op
 
 ## Settings
 
-Same experiment as Kaggle v15 (and v14): all 96,007 patches (47,573 / 24,469 / 23,965), seed 42, 3 epochs, batch size 32, AdamW lr 1e-3, threshold 0.5, ImageNet weights.
+Same experiment as Kaggle v15: all 96,007 patches (47,573 / 24,469 / 23,965), seed 42, 3 epochs, batch size 32, AdamW lr 1e-3, threshold 0.5, ImageNet weights.
 
 ## Results
 
@@ -27,7 +27,7 @@ Same experiment as Kaggle v15 (and v14): all 96,007 patches (47,573 / 24,469 / 2
 | Radar (S1) | 0.6380 | 0.4738 | 0.5753 | 6.6 h (23,934 s) |
 | Fused (S1 + S2) | 0.7182 | 0.5558 | 0.6524 | 13.1 h (47,250 s) |
 
-Hypothesis scorecard: H1 supported (macro-F1 +0.0883, interval [+0.0801, +0.0986]). H2 not supported (fused vs optical -0.0063, interval [-0.0133, +0.0035]). H3 not supported (only Permanent crops in the predicted top 5). Same verdicts as v14 and v15.
+Hypothesis scorecard: H1 supported (macro-F1 +0.0883, interval [+0.0801, +0.0986]). H2 not supported (fused vs optical -0.0063, interval [-0.0133, +0.0035]). H3 not supported (only Permanent crops in the predicted top 5). Same verdicts as v15.
 
 ## What we learned
 
