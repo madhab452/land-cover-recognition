@@ -72,3 +72,7 @@ batch_size: int = 128     # GPU; needs ~48 GB of host RAM at 32 cores / any 16 G
 ```
 
 Nothing else depends on these values: the sampler, loaders, metrics, figures and report all derive from `Config`.
+
+## Fit check columns
+
+Each epoch also records `val_loss`, `train_eval_loss` and `train_eval_micro_f1` in `history.csv`. The last two come from a fixed 2,000-patch slice of the training split, evaluated without augmentation. `runs.csv` and `RESULTS.md` add `gap_micro_f1` (that slice minus validation micro-F1, at the best epoch) and `fit_flag`: `overfitting` (validation loss rose for 2 epochs while training loss fell), `still improving` (the best epoch was the last one allowed) or `ok`. Figure 03 plots training and validation loss and micro-F1 per epoch.
