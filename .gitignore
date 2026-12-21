@@ -77,3 +77,6 @@ defence/
 
 # local submission bundle
 submission_phase2/
+
+# personal checklist, local only
+CHECKLIST.md

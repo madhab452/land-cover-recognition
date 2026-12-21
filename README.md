@@ -10,7 +10,6 @@ Clouds block optical satellites. Then land-cover maps must come from radar. This
 
 - Zenodo DOI (all versions): [10.5281/zenodo.25492135](https://doi.org/10.5281/zenodo.25492135). The v1.0.0 record is [10.5281/zenodo.25492136](https://doi.org/10.5281/zenodo.25492136).
 - Proposal: [`proposal/proposal_pm.docx`](proposal/proposal_pm.docx) (Phase 2), [`proposal/proposal_arm.docx`](proposal/proposal_arm.docx) (original)
-- Checklist and status: [`CHECKLIST.md`](CHECKLIST.md)
 - Kaggle notebook: https://www.kaggle.com/code/madhab452/land-cover-recognition-without-optical-imagery
 
 ## Status
@@ -21,7 +20,7 @@ What is done: dataset loading, preprocessing, train/validation/test split, augme
 
 Also done (Kaggle v21 final run: 3 seeds, 15 epochs, see [`artifacts/v21/`](artifacts/v21/VERSION_NOTE.md); H1 supported, H2 and H3 not supported): classification report, subset and Hamming accuracy, confusion matrices, ROC curves, error analysis, Grad-CAM.
 
-What is not done yet: the Teams submission. We dropped the from-scratch CNN and the front end. See [`CHECKLIST.md`](CHECKLIST.md).
+What is not done yet: the Teams submission. We dropped the from-scratch CNN and the front end.
 
 ## Results (final run, Kaggle version 21)
 
@@ -86,7 +85,6 @@ Each local run writes to a new `artifacts-YYYY-MM-DD_HHMMSS/` folder. On a CPU, 
 | `proposal/` | Proposals (docx) and the script that builds the Phase 2 one |
 | `packaging/`, `tools/` | How the 20% archive was built and packed |
 | `SETTINGS.md` | Every setting, the proposal value and why it differs |
-| `CHECKLIST.md` | Phase 2 checklist |
 
 ## License
 
