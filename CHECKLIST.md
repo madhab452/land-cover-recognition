@@ -3,7 +3,7 @@
 Due: **22 December 2026, 22:59** (Teams). Only one student of the group submits.
 Submission title: `Phase 2 - Proposal and Code Implementation - <Your Name>`
 
-**Status on 21 Dec 2026: 47 done, 19 to do (custom CNN and front end dropped).** Kaggle v21 (GPU T4, 3 seeds, 15 epochs) is running. PR #4 (release) is open. Zenodo DOI is in the README, proposal and `CITATION.cff`. Biggest gaps: v21 results, public Kaggle links, new release, Teams submission.
+**Status on 21 Dec 2026: 48 done, 18 to do (custom CNN and front end dropped).** Kaggle v21 (GPU T4, 3 seeds, 15 epochs) is running. PR #4 (release) is open. Zenodo DOI is in the README, proposal and `CITATION.cff`. Biggest gaps: v21 results, public Kaggle links, new release, Teams submission.
 
 Tick a box when the item is done and checked. `[x]` = already true today (21 Dec 2026).
 
@@ -87,7 +87,7 @@ Skipped by decision on 21 Dec 2026. Removed from the proposal.
 ## E. External links
 
 - [ ] Kaggle notebook is public and runs; link copied
-- [ ] Kaggle dataset (`madhab452/ben-v2-20pct-packed`) is public, or the notebook explains how to get the data
+- [x] Kaggle dataset (`madhab452/ben-v2-20pct-packed`) is public (confirmed by Madhab, 21 Dec)
 - [x] Zenodo: connected, `v1.0.0` archived. Concept DOI 10.5281/zenodo.25492135 (v1.0.0: 10.5281/zenodo.25492136). Publish a new release after PR #4 so the archive has the final code
 - [x] Add the DOI badge to the README and the DOI to the proposal
 
