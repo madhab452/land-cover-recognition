@@ -337,6 +337,130 @@ bullets([
     "Rare classes stay hard. Macro-F1 stays well below micro-F1.",
 ])
 
+para("The hypotheses are tested with paired bootstrap confidence intervals, "
+     "and we report them even when they fail (H2 and H3 did).")
+
+# ---------------------------------------------------------------- 4
+h1("4. Proposed Methodology")
+h2("4.1 Research Design")
+para(
+    "This is a controlled, quantitative experiment with three models: "
+    "one ResNet-50 for each input (optical, radar, fused). Only the input channels change. "
+    "Data split, preprocessing, augmentation, loss, optimiser and schedule are "
+    "the same. Each model is trained with three random seeds (42, 1337, 2026)."
+)
+h2("4.2 Data Preprocessing")
+bullets([
+    "Loading: each patch is read from a compressed NumPy file (optical: 10 × 120 × 120, radar: 2 × 120 × 120).",
+    "Optical: reflectance = digital number / 10,000, clipped to [0, 1]. The 20 m bands are already resampled to the 120 × 120 grid.",
+    "Radar: backscatter in dB, clipped to [-50, 10].",
+    "Resizing: all patches already have the same 120 × 120 size, so no resizing is needed. "
+    "For ResNet-50 we keep 120 × 120, because it uses global pooling. We do not resize to 224 × 224, "
+    "because that would only add computation.",
+    "Normalisation: each band is standardised with its mean and standard deviation, computed on training patches only.",
+    "Labels: a 19-element 0/1 vector for each patch.",
+])
+h2("4.3 Train, Validation and Test Split")
+para(
+    "We use the official BigEarthNet v2.0 geographic split: 47,573 train, 24,469 "
+    "validation and 23,965 test patches. The split follows geography, so the test "
+    "areas are not near the training areas. The validation set is used for early "
+    "stopping, learning-rate control and threshold choice. The test set is used "
+    "once, for the final scores."
+)
+h2("4.4 Data Augmentation")
+para(
+    "Random horizontal and vertical flips and random 90° rotations, applied to "
+    "the training set only and in the same way to all bands of a patch. We do "
+    "not use colour jitter, because the bands are measurements, not colours. "
+    "We also do not use random crops, because they can remove part of the land cover."
+)
+h2("4.5 CNN Model Design and Transfer Learning")
+para(
+    "ResNet-50 (He et al., 2016) with ImageNet weights (Deng et al., 2009). "
+    "The first convolution is replaced to accept 10, 2 or 12 channels. When there "
+    "are three or more channels, the first three copy the pretrained RGB filters and the others "
+    "start from the mean of those filters. With two channels, both start from that mean. The "
+    "last layer is replaced with 19 outputs. All layers are fine-tuned. We chose "
+    "ResNet-50 because the BigEarthNet v2.0 authors also use it, so our scores "
+    "can be checked against theirs. This model is already implemented in our "
+    "notebook (land_cover.ipynb)."
+)
+h2("4.6 Training Setup")
+table(
+    ["Setting", "Value"],
+    [
+        ["Loss", "Binary cross-entropy with logits on 19 sigmoid outputs (class weights tested as an extra)"],
+        ["Optimiser", "AdamW (Loshchilov & Hutter, 2019), learning rate 1e-3, weight decay 1e-4 "
+                      "(ResNet-50 fine-tuning also tested at 3e-4)"],
+        ["Schedule", "Halve the learning rate after 3 epochs without gain in validation micro-F1"],
+        ["Epochs", "At most 15, with early stopping after 7 epochs without gain"],
+        ["Batch size", "128 on GPU"],
+        ["Seeds", "42, 1337, 2026"],
+        ["Hardware", "Kaggle notebook with one NVIDIA T4 GPU, mixed precision"],
+        ["Framework", "PyTorch"],
+    ],
+    widths=[110, 360],
+)
+caption("Table 4. Training settings. All three models use the same recipe.")
+h2("4.7 Evaluation Metrics")
+bullets([
+    "Overall: micro-F1, macro-F1, mean average precision (mAP), subset accuracy (all 19 labels right) and Hamming accuracy (share of correct label decisions).",
+    "Per class: precision, recall, F1 and average precision for each of the 19 classes (scikit-learn classification report).",
+    "Confusion matrix: for a multi-label task we give a 2 × 2 matrix for each class (true/false positive/negative). "
+    "We also give a 19 × 19 co-occurrence error matrix that shows which classes are predicted when another class is true.",
+    "ROC curves and AUC for each class.",
+    "Sensor loss per class: ΔF1 = F1(fused) − F1(single sensor). The class ranking answers RQ2.",
+    "Uncertainty: mean and standard deviation over three seeds, and paired bootstrap 95% confidence intervals over the test patches.",
+])
+h2("4.8 Explainability and Error Analysis")
+para(
+    "Grad-CAM (Selvaraju et al., 2017) shows which parts of a patch drive a "
+    "prediction. We make Grad-CAM maps for correct and wrong cases of the best "
+    "optical, radar and fused models. Error analysis lists the classes with the "
+    "most false positives and false negatives, and checks them against class "
+    "frequency."
+)
+# ---------------------------------------------------------------- 5
+h1("5. Expected Figures and Tables")
+table(
+    ["#", "Item", "Purpose"],
+    [
+        ["F1", "Class distribution by split (bar chart)", "Show the imbalance"],
+        ["F2", "Example patches: optical, radar and labels", "Show the data"],
+        ["F3", "Accuracy / loss curves for each model", "Show training and over-fitting"],
+        ["F4", "Overall metrics by model and input (with intervals)", "Answer RQ1"],
+        ["F5", "Per-class F1 for each model (bars and heat map)", "Answer RQ2"],
+        ["F6", "Class ranking by sensor loss (ΔF1)", "Answer RQ2 and test H3"],
+        ["F7", "Confusion matrices (per class and co-occurrence)", "Show error types"],
+        ["F8", "ROC curves", "Compare models without a fixed threshold"],
+        ["F9", "Grad-CAM maps", "Show what the model looks at"],
+        ["T1", "Overall scores by input (ResNet-50, mean ± std over seeds)", "Answer RQ1"],
+        ["T2", "Classification report (precision, recall, F1, support)", "Detailed per-class result"],
+        ["T3", "Hypothesis table H1 to H3 with verdicts", "Summary of findings"],
+        ["T4", "Parameters, training time and inference time per model", "Cost of each model"],
+    ],
+    widths=[30, 280, 160],
+)
+caption("Table 5. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
+
+# ---------------------------------------------------------------- 6
+h1("6. Code and Repository Plan")
+para("The code follows this proposal and runs top to bottom in one notebook "
+     "(land_cover.ipynb). The notebook covers:")
+bullets([
+    "dataset loading, preprocessing, normalisation and the train / validation / test split;",
+    "augmentation, model definition (ResNet-50) and training;",
+    "evaluation: accuracy/loss curves, confusion matrices, classification report, ROC curves;",
+    "Grad-CAM maps and error analysis;",
+    "saving all figures and tables to artifacts/.",
+])
+para("The GitHub repository will contain: the notebook, the Kaggle link, dataset "
+     "information, a README with run instructions, a LICENSE, requirements, "
+     "output figures and this proposal. A Zenodo DOI (10.5281/zenodo.25492135) "
+     "is created for each tagged release.")
+
+# ---------------------------------------------------------------- 7
 h1("7. Risks and Limitations")
 bullets([
     "We use 20% of the data. Rare classes have few test patches, so their scores are uncertain.",
