@@ -3,7 +3,7 @@
 Due: **22 December 2026, 22:59** (Teams). Only one student of the group submits.
 Submission title: `Phase 2 - Proposal and Code Implementation - Madhab Acarya`
 
-**Status on 21 Dec 2026: 53 done, 14 to do (custom CNN and front end dropped).** Kaggle v21 (GPU T4, 3 seeds, 15 epochs) finished and is in `artifacts/v21/`. PR #4 (release) is open. Zenodo DOI is in the README, proposal and `CITATION.cff`. Biggest gaps: merge PR #4, new release, Teams submission.
+**Status on 21 Dec 2026: 55 done, 14 to do (custom CNN and front end dropped).** Kaggle v21 (GPU T4, 3 seeds, 15 epochs) finished and is in `artifacts/v21/`. PR #4 is merged and release v2.0.0 is published and archived on Zenodo. Zenodo DOI is in the README, proposal and `CITATION.cff`. Biggest gap: Teams submission (folder `submission_phase2/`, local only).
 
 Tick a box when the item is done and checked. `[x]` = already true today (21 Dec 2026).
 
@@ -80,8 +80,8 @@ Skipped by decision on 21 Dec 2026. Removed from the proposal.
 - [x] Proposal committed (`proposal/`)
 - [x] Notebook, `tools/`, `SETTINGS.md` committed; large data and checkpoints stay ignored
 - [x] Tag a release (`v1.0.0`, archived by Zenodo; it has the code from before the v20 results)
-- [ ] Merge PR #4 (release): https://github.com/madhab452/land-cover-recognition/pull/4
-- [ ] After v21 is added to PR #4 and merged: publish release `v2.0.0` (Zenodo archives it under the same DOI)
+- [x] Merge PR #4 (release): https://github.com/madhab452/land-cover-recognition/pull/4
+- [x] Publish release `v2.0.0` (Zenodo archived it under the same DOI; checked)
 - [ ] Optional: make `LICENSE` plain MIT text so GitHub shows the license (it shows "Other" now)
 
 ## E. External links
@@ -100,3 +100,8 @@ Skipped by decision on 21 Dec 2026. Removed from the proposal.
 - [ ] Zenodo DOI link (https://doi.org/10.5281/zenodo.25492135)
 - [ ] Open every link in a private browser window to confirm it works
 - [ ] Submit with the correct title, once, from one group member
+
+## G. Previous submission (hands-on assignment)
+
+- [ ] Send an email about the earlier hands-on assignment, which I forgot to submit (write who to send it to and what to attach: ______)
+- [ ] Do it before or together with the Phase 2 submission on 22 Dec
