@@ -1,0 +1,4 @@
+hypothesis,evidence,supported,verdict
+H1: optical-only > radar-only,"macro-F1 delta +0.0728 [+0.0611, +0.0856]",True,supported
+H2: fused > both single inputs,"vs optical +0.0002 [-0.0103, +0.0097]; vs radar +0.0730 [+0.0625, +0.0842]",False,not supported
+"H3: crops/pasture/shrub lose most, water/built-up least, without optical","sensitive classes proven 1/5, robust classes proven 3/4",False,not supported

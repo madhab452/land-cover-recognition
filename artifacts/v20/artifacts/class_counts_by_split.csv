@@ -1,0 +1,21 @@
+labels,train,validation,test
+Agro-forestry areas,3036,1608,2005
+Arable land,17685,9880,9939
+"Beaches, dunes, sands",148,85,30
+Broad-leaved forest,12879,7084,7305
+Coastal wetlands,127,119,23
+Complex cultivation patterns,10207,5316,4358
+Coniferous forest,15198,8060,7776
+Industrial or commercial units,1280,544,403
+Inland waters,6115,3163,3370
+Inland wetlands,2249,1012,899
+"Land principally occupied by agriculture, with significant areas of natural vegetation",12038,6562,5983
+Marine waters,7183,2806,2370
+Mixed forest,15795,8510,8720
+"Moors, heathland and sclerophyllous vegetation",1271,764,757
+Natural grassland and sparsely vegetated areas,1396,539,445
+Pastures,8529,5204,5410
+Permanent crops,3057,1744,1126
+"Transitional woodland, shrub",12782,7208,8128
+Urban fabric,6808,3468,2554
+TOTAL,137783,73676,71601

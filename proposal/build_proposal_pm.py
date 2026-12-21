@@ -20,7 +20,7 @@ from docx.shared import Pt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TEMPLATE = HERE / "proposal_arm.docx"
-OUT = HERE / "proposal_pm.docx"
+OUT = ROOT / "assignement" / "Phase2_Proposal_Group24.docx"
 FONT = "Times New Roman"
 
 GITHUB = "https://github.com/madhab452/land-cover-recognition"
@@ -146,7 +146,7 @@ center("Pattern Recognition · Project Phase 2", 12)
 center("Proposal and Code Implementation", 14, True)
 p = doc.add_paragraph(style="Title")
 _font(p.add_run("Land-Cover Recognition When Optical Imagery Is Unavailable:"))
-center("A Custom CNN and Transfer Learning on Radar, Optical and Fused "
+center("Transfer Learning with ResNet-50 on Radar, Optical and Fused "
        "BigEarthNet v2.0 Images", 15, True)
 center("Group 24: Lumbini Bros", 12)
 center("Team lead: Madhab Acharya", 12)
@@ -160,10 +160,9 @@ para(
     "Clouds block optical satellites. When that happens, land-cover maps must "
     "come from radar images. This project builds convolutional neural networks "
     "(CNNs) that read a satellite image patch and name every land-cover class "
-    "in it. We train two kinds of model: a small CNN that we design and train "
-    "from scratch, and a ResNet-50 that starts from ImageNet weights (transfer "
-    "learning). Each kind is trained on three inputs: optical images "
-    "(Sentinel-2), radar images (Sentinel-1) and both together. All six models "
+    "in it. We train a ResNet-50 that starts from ImageNet weights (transfer "
+    "learning) on three inputs: optical images "
+    "(Sentinel-2), radar images (Sentinel-1) and both together. All three models "
     "use the same 20% sample of BigEarthNet v2.0 (96,007 patches, 19 classes) "
     "and the official geographic split. We report accuracy, F1 score, mean "
     "average precision, confusion matrices, ROC curves and Grad-CAM maps. We "
@@ -180,8 +179,8 @@ para(
 # ---------------------------------------------------------------- 1
 h1("1. Introduction")
 h2("1.1 Project Title")
-para("Land-Cover Recognition When Optical Imagery Is Unavailable: A Custom CNN "
-     "and Transfer Learning on Radar, Optical and Fused BigEarthNet v2.0 Images.")
+para("Land-Cover Recognition When Optical Imagery Is Unavailable: Transfer "
+     "Learning with ResNet-50 on Radar, Optical and Fused BigEarthNet v2.0 Images.")
 
 h2("1.2 Background and Motivation")
 para(
@@ -210,9 +209,8 @@ para(
 para(
     "This is Phase 2 of the project that we proposed in Advanced Research "
     "Methodologies. The research question stays the same. In this phase we add "
-    "what the Pattern Recognition course asks for: our own CNN design, a "
-    "comparison with a transfer-learning model, a full evaluation and "
-    "complete, reproducible code."
+    "what the Pattern Recognition course asks for: a CNN with transfer "
+    "learning, a full evaluation and complete, reproducible code."
 )
 
 h2("1.3 Problem Statement")
@@ -221,10 +219,8 @@ para(
     "classes it contains. A patch can contain several classes, so this is a "
     "multi-label problem. The input can be an optical image, a radar image or "
     "both. We do not know (a) how much accuracy a CNN loses when the optical "
-    "image is missing, (b) which classes lose the most, and (c) whether a "
-    "model that starts from ImageNet weights is better than a small CNN that "
-    "learns only from satellite data. This project answers these three "
-    "questions with one controlled experiment."
+    "image is missing, and (b) which classes lose the most. This project "
+    "answers these two questions with one controlled experiment."
 )
 
 h2("1.4 Scope")
@@ -245,7 +241,7 @@ bullets([
     f"Our 20% sample, repacked for Kaggle: {KAGGLE_DATASET}",
     f"Code (GitHub): {GITHUB}",
     f"Kaggle notebook: {KAGGLE_NOTEBOOK}",
-    "Zenodo DOI for the GitHub repository: to be added when the release is archived.",
+    "Zenodo DOI for the GitHub repository: https://doi.org/10.5281/zenodo.25492135",
 ])
 para("BigEarthNet v2.0 is released under the CDLA-Permissive-1.0 licence. It has "
      "no personal data.")
@@ -293,62 +289,63 @@ para(
 )
 
 # ---------------------------------------------------------------- 3
-h1("3. Research Questions and Expected Results")
+h1("3. Research Questions and Results")
 h2("3.1 Research Questions")
 para("RQ1. How accurate are radar-only, optical-only and fused CNNs on the same "
      "geographic split of BigEarthNet v2.0?")
 para("RQ2. Which land-cover classes lose the most accuracy without optical images, "
      "and which lose the most without radar images?")
-para("RQ3. Does a ResNet-50 that starts from ImageNet weights (transfer learning) "
-     "beat a small CNN trained from scratch, and does the answer change with the "
-     "input type?")
 h2("3.2 Hypotheses")
 para("H1. Optical-only is more accurate than radar-only.")
 para("H2. Fused is more accurate than both single-sensor models.")
 para("H3. Crop, pasture and shrub classes lose the most without optical images. "
      "Water and built-up classes lose the least.")
-para("H4. Transfer learning beats the from-scratch CNN for every input type.")
 
-h2("3.3 Expected Results")
+h2("3.3 Results")
 para(
-    "A short pilot run is already finished. It used ResNet-50 with ImageNet "
-    "weights, one seed and only 3 epochs on a Kaggle GPU. On the full test split "
-    "(23,965 patches) it gave these scores:"
+    "The main run is finished (Kaggle version 21). It used ResNet-50 with "
+    "ImageNet weights, 3 seeds (42, 1337, 2026) and up to 15 epochs on a Kaggle GPU "
+    "(Tesla T4). On the full test split (23,965 patches) it gave these scores "
+    "(mean ± std over the 3 seeds):"
 )
 table(
     ["Input", "Micro-F1", "Macro-F1", "mAP"],
     [
-        ["Optical (S2)", "0.7228", "0.5737", "0.6455"],
-        ["Radar (S1)", "0.6589", "0.4996", "0.5694"],
-        ["Fused (S1 + S2)", "0.7243", "0.5699", "0.6439"],
+        ["Optical (S2)", "0.7516 ± 0.0064", "0.6325 ± 0.0128", "0.6906 ± 0.0136"],
+        ["Radar (S1)", "0.6992 ± 0.0046", "0.5692 ± 0.0043", "0.6196 ± 0.0048"],
+        ["Fused (S1 + S2)", "0.7561 ± 0.0015", "0.6397 ± 0.0038", "0.6980 ± 0.0031"],
     ],
-    widths=[160, 90, 90, 90],
+    widths=[130, 110, 110, 110],
     right_cols=(1, 2, 3),
 )
-caption("Table 3. Pilot scores (ResNet-50, 1 seed, 3 epochs, Kaggle version 15). "
-        "Not final results. Source: artifacts/v15/artifacts/RESULTS.md.")
-para("In the pilot, optical beats radar (H1). Fused is only slightly above optical "
-     "on micro-F1 and not above it on macro-F1 or mAP, so H2 is not yet clear. We expect the "
-     "following from the full runs (30 epochs, 3 seeds, GPU):")
+caption("Table 3. Test scores (ResNet-50, 3 seeds, up to 15 epochs, Kaggle version 21). "
+        "Source: artifacts/v21/artifacts/RESULTS.md.")
+para("Optical beats radar (H1 supported: macro-F1 difference +0.0728, 95% interval "
+     "+0.0611 to +0.0856). Fused is not above optical (H2 not supported: difference "
+     "+0.0002, interval -0.0103 to +0.0097). Fused is above radar by +0.0730. "
+     "H3 is not supported: only 1 of 5 sensitive classes is proven (Permanent crops, "
+     "loss 0.204), while 3 of 4 robust classes are proven (Inland waters, Marine "
+     "waters, Urban fabric). In the earlier 5-epoch run (version 20) all scores were "
+     "lower, and H3 was supported. Longer training raised every score, most for radar "
+     "(macro-F1 +0.054). Two of three radar runs and one of three fused runs show "
+     "overfitting (train-validation gap 0.07 to 0.13).")
+para("What this means for the proposal:")
 bullets([
-    "Scores rise for all models, because the pilot did not reach convergence.",
-    "Fused is best on micro-F1, mAP and macro-F1 once training has converged. Radar-only is the weakest input.",
-    "The radar-only loss is largest for crop, pasture, shrub and wetland classes, "
-    "and smallest for Marine waters and Inland waters.",
-    "ResNet-50 with ImageNet weights scores higher than the from-scratch CNN. "
-    "The from-scratch CNN is smaller and faster to train.",
+    "Radar-only stays the weakest input, but it keeps most of the accuracy (micro-F1 0.6992 against 0.7516).",
+    "Fusion gives no measurable gain over optical when optical is available. Radar matters when optical is missing.",
+    "Permanent crops, natural grassland and coastal wetlands lose the most without optical. Marine and inland waters lose little.",
     "Rare classes stay hard. Macro-F1 stays well below micro-F1.",
 ])
-para("These are expectations, not results. The hypotheses are tested with paired "
-     "bootstrap confidence intervals, and we report them even if they fail.")
+
+para("The hypotheses are tested with paired bootstrap confidence intervals, "
+     "and we report them even when they fail (H2 and H3 did).")
 
 # ---------------------------------------------------------------- 4
 h1("4. Proposed Methodology")
 h2("4.1 Research Design")
 para(
-    "This is a controlled, quantitative experiment with six models: two "
-    "architectures (custom CNN and ResNet-50) times three inputs (optical, "
-    "radar, fused). Within one architecture, only the input channels change. "
+    "This is a controlled, quantitative experiment with three models: "
+    "one ResNet-50 for each input (optical, radar, fused). Only the input channels change. "
     "Data split, preprocessing, augmentation, loss, optimiser and schedule are "
     "the same. Each model is trained with three random seeds (42, 1337, 2026)."
 )
@@ -357,7 +354,7 @@ bullets([
     "Loading: each patch is read from a compressed NumPy file (optical: 10 × 120 × 120, radar: 2 × 120 × 120).",
     "Optical: reflectance = digital number / 10,000, clipped to [0, 1]. The 20 m bands are already resampled to the 120 × 120 grid.",
     "Radar: backscatter in dB, clipped to [-50, 10].",
-    "Resizing: all patches already have the same 120 × 120 size, so no resizing is needed for the custom CNN. "
+    "Resizing: all patches already have the same 120 × 120 size, so no resizing is needed. "
     "For ResNet-50 we keep 120 × 120, because it uses global pooling. We do not resize to 224 × 224, "
     "because that would only add computation.",
     "Normalisation: each band is standardised with its mean and standard deviation, computed on training patches only.",
@@ -378,17 +375,7 @@ para(
     "not use colour jitter, because the bands are measurements, not colours. "
     "We also do not use random crops, because they can remove part of the land cover."
 )
-h2("4.5 CNN Model Design")
-para(
-    "Custom CNN (from scratch). A compact network with four convolution blocks. "
-    "Each block has two 3 × 3 convolutions, batch normalisation, ReLU and 2 × 2 "
-    "max pooling. The channel widths are 32, 64, 128 and 256. Global average "
-    "pooling follows, then dropout (0.3) and a linear layer with 19 outputs. "
-    "Only the number of input channels changes between the three inputs "
-    "(10, 2 or 12). The exact layer sizes are final when the code is written, "
-    "and the notebook prints the model summary and parameter count."
-)
-h2("4.6 Transfer-Learning Model")
+h2("4.5 CNN Model Design and Transfer Learning")
 para(
     "ResNet-50 (He et al., 2016) with ImageNet weights (Deng et al., 2009). "
     "The first convolution is replaced to accept 10, 2 or 12 channels. When there "
@@ -399,7 +386,7 @@ para(
     "can be checked against theirs. This model is already implemented in our "
     "notebook (land_cover.ipynb)."
 )
-h2("4.7 Training Setup")
+h2("4.6 Training Setup")
 table(
     ["Setting", "Value"],
     [
@@ -407,7 +394,7 @@ table(
         ["Optimiser", "AdamW (Loshchilov & Hutter, 2019), learning rate 1e-3, weight decay 1e-4 "
                       "(ResNet-50 fine-tuning also tested at 3e-4)"],
         ["Schedule", "Halve the learning rate after 3 epochs without gain in validation micro-F1"],
-        ["Epochs", "At most 30, with early stopping after 7 epochs without gain"],
+        ["Epochs", "At most 15, with early stopping after 7 epochs without gain"],
         ["Batch size", "128 on GPU"],
         ["Seeds", "42, 1337, 2026"],
         ["Hardware", "Kaggle notebook with one NVIDIA T4 GPU, mixed precision"],
@@ -415,8 +402,8 @@ table(
     ],
     widths=[110, 360],
 )
-caption("Table 4. Training settings. All six models use the same recipe.")
-h2("4.8 Evaluation Metrics")
+caption("Table 4. Training settings. All three models use the same recipe.")
+h2("4.7 Evaluation Metrics")
 bullets([
     "Overall: micro-F1, macro-F1, mean average precision (mAP), subset accuracy (all 19 labels right) and Hamming accuracy (share of correct label decisions).",
     "Per class: precision, recall, F1 and average precision for each of the 19 classes (scikit-learn classification report).",
@@ -426,7 +413,7 @@ bullets([
     "Sensor loss per class: ΔF1 = F1(fused) − F1(single sensor). The class ranking answers RQ2.",
     "Uncertainty: mean and standard deviation over three seeds, and paired bootstrap 95% confidence intervals over the test patches.",
 ])
-h2("4.9 Explainability and Error Analysis")
+h2("4.8 Explainability and Error Analysis")
 para(
     "Grad-CAM (Selvaraju et al., 2017) shows which parts of a patch drive a "
     "prediction. We make Grad-CAM maps for correct and wrong cases of the best "
@@ -434,14 +421,6 @@ para(
     "most false positives and false negatives, and checks them against class "
     "frequency."
 )
-h2("4.10 Front End (SE Students)")
-para(
-    "We will build a small web app (Streamlit or Gradio). The user picks a test "
-    "patch or uploads one, and chooses the input type: optical, radar or fused. "
-    "The app shows the image, the predicted classes with their scores and a "
-    "Grad-CAM overlay. It uses the saved best model and runs on a CPU."
-)
-
 # ---------------------------------------------------------------- 5
 h1("5. Expected Figures and Tables")
 table(
@@ -450,15 +429,15 @@ table(
         ["F1", "Class distribution by split (bar chart)", "Show the imbalance"],
         ["F2", "Example patches: optical, radar and labels", "Show the data"],
         ["F3", "Accuracy / loss curves for each model", "Show training and over-fitting"],
-        ["F4", "Overall metrics by model and input (with intervals)", "Answer RQ1 and RQ3"],
+        ["F4", "Overall metrics by model and input (with intervals)", "Answer RQ1"],
         ["F5", "Per-class F1 for each model (bars and heat map)", "Answer RQ2"],
         ["F6", "Class ranking by sensor loss (ΔF1)", "Answer RQ2 and test H3"],
         ["F7", "Confusion matrices (per class and co-occurrence)", "Show error types"],
         ["F8", "ROC curves", "Compare models without a fixed threshold"],
         ["F9", "Grad-CAM maps", "Show what the model looks at"],
-        ["T1", "Model comparison table (custom CNN vs ResNet-50, 3 inputs, mean ± std)", "Answer RQ3"],
+        ["T1", "Overall scores by input (ResNet-50, mean ± std over seeds)", "Answer RQ1"],
         ["T2", "Classification report (precision, recall, F1, support)", "Detailed per-class result"],
-        ["T3", "Hypothesis table H1 to H4 with verdicts", "Summary of findings"],
+        ["T3", "Hypothesis table H1 to H3 with verdicts", "Summary of findings"],
         ["T4", "Parameters, training time and inference time per model", "Cost of each model"],
     ],
     widths=[30, 280, 160],
@@ -471,30 +450,30 @@ para("The code follows this proposal and runs top to bottom in one notebook "
      "(land_cover.ipynb). The notebook covers:")
 bullets([
     "dataset loading, preprocessing, normalisation and the train / validation / test split;",
-    "augmentation, model definitions (custom CNN and ResNet-50) and training;",
-    "evaluation: accuracy/loss curves, confusion matrices, classification report, ROC curves, model comparison table;",
+    "augmentation, model definition (ResNet-50) and training;",
+    "evaluation: accuracy/loss curves, confusion matrices, classification report, ROC curves;",
     "Grad-CAM maps and error analysis;",
     "saving all figures and tables to artifacts/.",
 ])
 para("The GitHub repository will contain: the notebook, the Kaggle link, dataset "
      "information, a README with run instructions, a LICENSE, requirements, "
-     "output figures, this proposal and the front-end code. A Zenodo DOI will be "
-     "created for a tagged release.")
+     "output figures and this proposal. A Zenodo DOI (10.5281/zenodo.25492135) "
+     "is created for each tagged release.")
 
 # ---------------------------------------------------------------- 7
 h1("7. Risks and Limitations")
 bullets([
     "We use 20% of the data. Rare classes have few test patches, so their scores are uncertain.",
     "Results are for Europe, 2017 to 2018, one date per place. Labels come from the CORINE map and can contain errors.",
-    "GPU time on Kaggle is limited. If six models with three seeds do not fit, we reduce seeds first and say so.",
-    "The pilot scores are from 3 epochs and are not final.",
+    "GPU time on Kaggle is limited. If three models with three seeds do not fit, we reduce seeds first and say so.",
+    "Three seeds give a small sample. Differences below about 0.01 macro-F1 cannot be told apart from seed noise.",
 ])
 
 # ---------------------------------------------------------------- 8
 h1("8. Conclusion")
 para(
     "When clouds block optical satellites, land-cover maps must come from radar. "
-    "This project trains a custom CNN and a transfer-learning ResNet-50 on "
+    "This project trains a transfer-learning ResNet-50 on "
     "optical, radar and fused BigEarthNet v2.0 images under the same conditions. "
     "It measures how much accuracy each land-cover class loses without optical "
     "images and shows which classes a radar-only map can be trusted for."
@@ -523,3 +502,5 @@ for r in refs:
 
 doc.save(OUT)
 print("wrote", OUT)
+doc.save(HERE / "proposal_pm.docx")  # keep the repository copy in sync (never touches proposal_arm.docx)
+print("wrote", HERE / "proposal_pm.docx")

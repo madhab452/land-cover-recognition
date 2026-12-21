@@ -9,8 +9,8 @@ Reference run for "proposal": `Group24_Madhab_and_Paras.docx`, §4.2–4.5 (O1�
 | `data_root` | `data_20pct` | official BigEarthNet v2.0 tree | The real 20 % sample: 96,007 patches, 19/19 classes, 47,573 / 24,469 / 23,965 by split. Built from the HuggingFace LMDB mirror by reading only the overflow pages of the sampled keys (see *Where the data comes from*). Same patches, labels and official split as the release; packed as `.npy.zst` because that is what the Kaggle builder emits and it reads far faster than 1.15M GeoTIFFs. |
 | `sensors` | `optical`, `radar`, `fused` | same three arms | The three arms *are* the experiment (RQ1, RQ2, H1–H3). They share architecture, split, seeds and schedule, so any difference is attributable to the sensor. |
 | `sample_fraction` | `1.0` | all 96,007 patches of the 20 % archive | Share of the archive that is used, `1.0` = all. A smaller value (for example `0.01`) draws a stratified subset (by split and rarest class, at least one patch per cell, official split kept) so a test run takes minutes. At `1.0` the code path is the same as in the runs before this setting existed (v14, v15). `sample_seed` (`42`) fixes the subset. |
-| `seeds` | `(42, 1337, 2026)` | 3 seeds (O2) | Three seeds give seed-to-seed spread, and the analysis averages their predictions per input. On a GPU this is a few hours; on CPU one seed already takes about 9 h at 3 epochs, so use `(42,)` there. Seed 42 is not the sampling seed: `sample_seed` picks the subset. |
-| `epochs` | `5` | `30` + early stopping | A cut from the proposal. In v15 (3 epochs) the best epoch was the last one, so the models were still improving. 5 epochs fit a 12 h Kaggle session on a GPU but not on CPU (about 15 h per seed). Early stopping (patience 7) cannot trigger at 5 epochs. |
+| `seeds` | `(42, 1337, 2026)` | 3 seeds (O2) | Three seeds as in the proposal. The analysis averages their predictions per input. On a Kaggle T4 this is about 6 hours with 15 epochs. On CPU use `(42,)`. Seed 42 is not the sampling seed: `sample_seed` picks the subset. |
+| `epochs` | `15` | `30` + early stopping | A cut from the proposal to fit the Kaggle time limit. In the 5-epoch run (v20) four of six runs were still improving at the last epoch. 15 epochs for 3 seeds take about 6 hours on a T4 GPU (estimate from v20). Early stopping (patience 7) can trigger. |
 | `batch_size` | `32` | `128` | Kept at 32 to stay well inside 32 GB of RAM; on the full archive that is 1,487 steps/epoch. Batch 64 measured ~10 % faster per patch; 128 is the GPU setting. |
 | `lr` | `1e-3` | `1e-3` | Unchanged from the proposal (AdamW). |
 | `weight_decay` | `1e-4` | `1e-4` | Unchanged from the proposal. |
@@ -72,3 +72,7 @@ batch_size: int = 128     # GPU; needs ~48 GB of host RAM at 32 cores / any 16 G
 ```
 
 Nothing else depends on these values: the sampler, loaders, metrics, figures and report all derive from `Config`.
+
+## Fit check columns
+
+Each epoch also records `val_loss`, `train_eval_loss` and `train_eval_micro_f1` in `history.csv`. The last two come from a fixed 2,000-patch slice of the training split, evaluated without augmentation. `runs.csv` and `RESULTS.md` add `gap_micro_f1` (that slice minus validation micro-F1, at the best epoch) and `fit_flag`: `overfitting` (validation loss rose for 2 epochs while training loss fell), `still improving` (the best epoch was the last one allowed) or `ok`. Figure 03 plots training and validation loss and micro-F1 per epoch.

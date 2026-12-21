@@ -1,0 +1,243 @@
+{
+  "config": {
+    "data_root": "/kaggle/input/ben-v2-20pct-packed",
+    "sample_fraction": 1.0,
+    "sample_seed": 42,
+    "sensors": [
+      "optical",
+      "radar",
+      "fused"
+    ],
+    "seeds": [
+      42,
+      1337
+    ],
+    "epochs": 5,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "lr_patience": 3,
+    "early_stopping_patience": 7,
+    "pretrained": true,
+    "mixed_precision": true,
+    "threshold": 0.5,
+    "bootstrap_n": 1000,
+    "num_workers": 4,
+    "stats_max_samples": 512,
+    "resume": true,
+    "artifacts_dir": "/kaggle/working/artifacts"
+  },
+  "overall_mean": {
+    "optical": {
+      "micro_f1": 0.740702,
+      "macro_f1": 0.608059,
+      "mAP": 0.676872
+    },
+    "radar": {
+      "micro_f1": 0.666144,
+      "macro_f1": 0.515391,
+      "mAP": 0.592047
+    },
+    "fused": {
+      "micro_f1": 0.739402,
+      "macro_f1": 0.600959,
+      "mAP": 0.678932
+    }
+  },
+  "overall_std": {
+    "optical": {
+      "micro_f1": 0.001174,
+      "macro_f1": 0.016389,
+      "mAP": 0.020112
+    },
+    "radar": {
+      "micro_f1": 0.004168,
+      "macro_f1": 0.01354,
+      "mAP": 0.000606
+    },
+    "fused": {
+      "micro_f1": 0.004378,
+      "macro_f1": 0.003154,
+      "mAP": 0.003343
+    }
+  },
+  "ensemble": [
+    {
+      "model": "Optical (S2)",
+      "micro_f1": 0.753007,
+      "micro_lo": 0.750438,
+      "micro_hi": 0.755543,
+      "macro_f1": 0.618653,
+      "macro_lo": 0.60473,
+      "macro_hi": 0.631646,
+      "mAP": 0.701029
+    },
+    {
+      "model": "Radar (S1)",
+      "micro_f1": 0.676338,
+      "micro_lo": 0.673478,
+      "micro_hi": 0.67931,
+      "macro_f1": 0.527932,
+      "macro_lo": 0.515737,
+      "macro_hi": 0.539899,
+      "mAP": 0.611237
+    },
+    {
+      "model": "Fused (S1+S2)",
+      "micro_f1": 0.749476,
+      "micro_lo": 0.747014,
+      "micro_hi": 0.751966,
+      "macro_f1": 0.608495,
+      "macro_lo": 0.593992,
+      "macro_hi": 0.620945,
+      "mAP": 0.698272
+    }
+  ],
+  "paired_differences": {
+    "optical_minus_radar": {
+      "micro": {
+        "delta": 0.0766699493950106,
+        "lo": 0.07386145710723548,
+        "hi": 0.07936786531075912
+      },
+      "macro": {
+        "delta": 0.09072037024459434,
+        "lo": 0.07358879660031427,
+        "hi": 0.10770082893018362
+      }
+    },
+    "fused_minus_optical": {
+      "micro": {
+        "delta": -0.003531972157976404,
+        "lo": -0.0052502675562072195,
+        "hi": -0.001903722711857009
+      },
+      "macro": {
+        "delta": -0.010157601357878576,
+        "lo": -0.019451163511209485,
+        "hi": -0.0007527269205069533
+      }
+    },
+    "fused_minus_radar": {
+      "micro": {
+        "delta": 0.07313797723703419,
+        "lo": 0.07036282752796938,
+        "hi": 0.07590961436460289
+      },
+      "macro": {
+        "delta": 0.08056276888671576,
+        "lo": 0.06365892315214323,
+        "hi": 0.09765269215273008
+      }
+    }
+  },
+  "hypotheses": [
+    {
+      "hypothesis": "H1: optical-only > radar-only",
+      "evidence": "macro-F1 delta +0.0907 [+0.0736, +0.1077]",
+      "supported": true
+    },
+    {
+      "hypothesis": "H2: fused > both single inputs",
+      "evidence": "vs optical -0.0102 [-0.0195, -0.0008]; vs radar +0.0806 [+0.0637, +0.0977]",
+      "supported": false
+    },
+    {
+      "hypothesis": "H3: crops/pasture/shrub lose most, water/built-up least, without optical",
+      "evidence": "sensitive classes proven 3/5, robust classes proven 2/4",
+      "supported": true
+    }
+  ],
+  "h3_classes": [
+    {
+      "class": "Arable land",
+      "expected": "sensitive",
+      "support": 9939,
+      "loss_without_optical": 0.037579,
+      "lo": 0.031434,
+      "hi": 0.043237,
+      "median_all_classes": 0.055973,
+      "verdict": "contradicted"
+    },
+    {
+      "class": "Permanent crops",
+      "expected": "sensitive",
+      "support": 1126,
+      "loss_without_optical": 0.14926,
+      "lo": 0.111415,
+      "hi": 0.185193,
+      "median_all_classes": 0.055973,
+      "verdict": "proven"
+    },
+    {
+      "class": "Pastures",
+      "expected": "sensitive",
+      "support": 5410,
+      "loss_without_optical": 0.100806,
+      "lo": 0.090362,
+      "hi": 0.110659,
+      "median_all_classes": 0.055973,
+      "verdict": "proven"
+    },
+    {
+      "class": "Complex cultivation patterns",
+      "expected": "sensitive",
+      "support": 4358,
+      "loss_without_optical": 0.052908,
+      "lo": 0.042148,
+      "hi": 0.064134,
+      "median_all_classes": 0.055973,
+      "verdict": "not proven"
+    },
+    {
+      "class": "Transitional woodland, shrub",
+      "expected": "sensitive",
+      "support": 8128,
+      "loss_without_optical": 0.166535,
+      "lo": 0.156964,
+      "hi": 0.176897,
+      "median_all_classes": 0.055973,
+      "verdict": "proven"
+    },
+    {
+      "class": "Inland waters",
+      "expected": "robust",
+      "support": 3370,
+      "loss_without_optical": 0.016983,
+      "lo": 0.007744,
+      "hi": 0.025943,
+      "median_all_classes": 0.055973,
+      "verdict": "proven"
+    },
+    {
+      "class": "Marine waters",
+      "expected": "robust",
+      "support": 2370,
+      "loss_without_optical": 0.017877,
+      "lo": 0.012349,
+      "hi": 0.023554,
+      "median_all_classes": 0.055973,
+      "verdict": "proven"
+    },
+    {
+      "class": "Urban fabric",
+      "expected": "robust",
+      "support": 2554,
+      "loss_without_optical": 0.05109,
+      "lo": 0.03803,
+      "hi": 0.06413,
+      "median_all_classes": 0.055973,
+      "verdict": "not proven"
+    },
+    {
+      "class": "Industrial or commercial units",
+      "expected": "robust",
+      "support": 403,
+      "loss_without_optical": 0.01487,
+      "lo": -0.033537,
+      "hi": 0.062166,
+      "median_all_classes": 0.055973,
+      "verdict": "not proven"
+    }
+  ]
+}
