@@ -3,7 +3,7 @@
 Due: **22 December 2026, 22:59** (Teams). Only one student of the group submits.
 Submission title: `Phase 2 - Proposal and Code Implementation - <Your Name>`
 
-**Status on 21 Dec 2026: 48 done, 18 to do (custom CNN and front end dropped).** Kaggle v21 (GPU T4, 3 seeds, 15 epochs) is running. PR #4 (release) is open. Zenodo DOI is in the README, proposal and `CITATION.cff`. Biggest gaps: v21 results, public Kaggle links, new release, Teams submission.
+**Status on 21 Dec 2026: 50 done, 17 to do (custom CNN and front end dropped).** Kaggle v21 (GPU T4, 3 seeds, 15 epochs) is running. PR #4 (release) is open. Zenodo DOI is in the README, proposal and `CITATION.cff`. Biggest gaps: v21 results, new release, Teams submission.
 
 Tick a box when the item is done and checked. `[x]` = already true today (21 Dec 2026).
 
@@ -30,7 +30,7 @@ Version history and what each run did: `artifacts/README.md`.
 - [x] Submission copy built into `assignement/Phase2_Proposal_Group24.docx` (run `proposal/build_proposal_pm.py`)
 - [ ] After v21: replace Table 3 with the v21 scores; update H1 to H3 verdicts and the "interim" wording
 - [x] Zenodo DOI filled in (10.5281/zenodo.25492135)
-- [ ] Check the Kaggle notebook link in the proposal once the notebook is public
+- [x] Kaggle notebook link is in the proposal (the notebook is now public)
 - [ ] Open `assignement/Phase2_Proposal_Group24.pdf` (already exported) and check the layout
 
 ## B. Code (`land_cover.ipynb`)
@@ -86,7 +86,8 @@ Skipped by decision on 21 Dec 2026. Removed from the proposal.
 
 ## E. External links
 
-- [ ] Kaggle notebook is public and runs; link copied
+- [x] Kaggle notebook is public (confirmed by Madhab, 21 Dec); link is in the README and the proposal
+- [ ] Kaggle notebook runs top to bottom (wait for v21 to finish without errors)
 - [x] Kaggle dataset (`madhab452/ben-v2-20pct-packed`) is public (confirmed by Madhab, 21 Dec)
 - [x] Zenodo: connected, `v1.0.0` archived. Concept DOI 10.5281/zenodo.25492135 (v1.0.0: 10.5281/zenodo.25492136). Publish a new release after PR #4 so the archive has the final code
 - [x] Add the DOI badge to the README and the DOI to the proposal
