@@ -1,12 +1,14 @@
 # Land-cover recognition when optical imagery is unavailable
 
 Radar-only, optical-only and fused CNNs on BigEarthNet v2.0.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25492135.svg)](https://doi.org/10.5281/zenodo.25492135)
 Group 24 (Lumbini Bros): Madhab Acharya, Paras Ayer.
 Pattern Recognition, Project Phase 2. Advanced Research Methodologies proposal: Topic 46.
 
 Clouds block optical satellites. Then land-cover maps must come from radar. This project trains the same CNN on three inputs (Sentinel-2 optical, Sentinel-1 radar, and both) and measures how much accuracy each of the 19 land-cover classes loses when one sensor is missing.
 
-- Zenodo DOI: *to be added after the release is archived*
+- Zenodo DOI (all versions): [10.5281/zenodo.25492135](https://doi.org/10.5281/zenodo.25492135). The v1.0.0 record is [10.5281/zenodo.25492136](https://doi.org/10.5281/zenodo.25492136).
 - Proposal: [`proposal/proposal_pm.docx`](proposal/proposal_pm.docx) (Phase 2), [`proposal/proposal_arm.docx`](proposal/proposal_arm.docx) (original)
 - Checklist and status: [`CHECKLIST.md`](CHECKLIST.md)
 - Kaggle notebook: https://www.kaggle.com/code/madhab452/land-cover-recognition-without-optical-imagery (the notebook is private until we make it public)

@@ -80,14 +80,14 @@ Skipped by decision on 21 Dec 2026. Removed from the proposal.
 
 - [ ] Kaggle notebook is public and runs; link copied
 - [ ] Kaggle dataset (`madhab452/ben-v2-20pct-packed`) is public, or the notebook explains how to get the data
-- [ ] Zenodo: connect GitHub, publish the `v1.0` release, copy the DOI
-- [ ] Add the DOI badge to the README and the DOI to the proposal
+- [x] Zenodo: connected, `v1.0.0` archived. Concept DOI 10.5281/zenodo.25492135 (v1.0.0: 10.5281/zenodo.25492136). Publish a new release after PR #4 so the archive has the final code
+- [x] Add the DOI badge to the README and the DOI to the proposal
 
 ## F. Teams submission
 
 - [ ] Complete proposal document (docx or PDF)
 - [ ] Public GitHub repository link
 - [ ] Kaggle notebook link
-- [ ] Zenodo DOI link
+- [ ] Zenodo DOI link (https://doi.org/10.5281/zenodo.25492135)
 - [ ] Open every link in a private browser window to confirm it works
 - [ ] Submit with the correct title, once, from one group member

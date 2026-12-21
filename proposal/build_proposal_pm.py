@@ -241,7 +241,7 @@ bullets([
     f"Our 20% sample, repacked for Kaggle: {KAGGLE_DATASET}",
     f"Code (GitHub): {GITHUB}",
     f"Kaggle notebook: {KAGGLE_NOTEBOOK}",
-    "Zenodo DOI for the GitHub repository: to be added when the release is archived.",
+    "Zenodo DOI for the GitHub repository: https://doi.org/10.5281/zenodo.25492135",
 ])
 para("BigEarthNet v2.0 is released under the CDLA-Permissive-1.0 licence. It has "
      "no personal data.")
@@ -453,8 +453,8 @@ bullets([
 ])
 para("The GitHub repository will contain: the notebook, the Kaggle link, dataset "
      "information, a README with run instructions, a LICENSE, requirements, "
-     "output figures, this proposal. A Zenodo DOI will be "
-     "created for a tagged release.")
+     "output figures and this proposal. A Zenodo DOI (10.5281/zenodo.25492135) "
+     "is created for each tagged release.")
 
 # ---------------------------------------------------------------- 7
 h1("7. Risks and Limitations")
