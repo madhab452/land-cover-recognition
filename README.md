@@ -19,21 +19,21 @@ This is a work in progress. The results below are from a **pilot** (1 seed, 3 ep
 
 What is done: dataset loading, preprocessing, train/validation/test split, augmentation, ResNet-50 (ImageNet transfer learning) on three inputs, evaluation (micro/macro-F1, mAP, bootstrap intervals), training curves, per-class ranking by sensor loss, saved figures.
 
-Also done (computed from the Kaggle v20 run, see [`artifacts/v20/`](artifacts/v20/VERSION_NOTE.md)): classification report, subset and Hamming accuracy, confusion matrices, ROC curves, error analysis, Grad-CAM.
+Also done (Kaggle v21 final run: 3 seeds, 15 epochs, see [`artifacts/v21/`](artifacts/v21/VERSION_NOTE.md); H1 supported, H2 and H3 not supported): classification report, subset and Hamming accuracy, confusion matrices, ROC curves, error analysis, Grad-CAM.
 
-What is not done yet: the final run (more epochs, 3 seeds). We dropped the from-scratch CNN and the front end. See [`CHECKLIST.md`](CHECKLIST.md).
+What is not done yet: the Teams submission. We dropped the from-scratch CNN and the front end. See [`CHECKLIST.md`](CHECKLIST.md).
 
-## Results so far (pilot)
+## Results (final run, Kaggle version 21)
 
-Kaggle version 15 (ran on CPU): ResNet-50, all 96,007 patches, 1 seed, 3 epochs, test set of 23,965 patches.
+ResNet-50, all 96,007 patches, 3 seeds (42, 1337, 2026), up to 15 epochs, Kaggle GPU. Test set of 23,965 patches, mean ± std over seeds.
 
 | Input | Micro-F1 | Macro-F1 | mAP |
 |---|---|---|---|
-| Optical (S2) | 0.7228 | 0.5737 | 0.6455 |
-| Radar (S1) | 0.6589 | 0.4996 | 0.5694 |
-| Fused (S1 + S2) | 0.7243 | 0.5699 | 0.6439 |
+| Optical (S2) | 0.7516 ± 0.0064 | 0.6325 ± 0.0128 | 0.6906 ± 0.0136 |
+| Radar (S1) | 0.6992 ± 0.0046 | 0.5692 ± 0.0043 | 0.6196 ± 0.0048 |
+| Fused (S1 + S2) | 0.7561 ± 0.0015 | 0.6397 ± 0.0038 | 0.6980 ± 0.0031 |
 
-Optical beats radar (H1 supported). Fused is not clearly better than optical (H2 not supported at 3 epochs). Figures are in [`artifacts/v15/artifacts/figures/`](artifacts/v15/artifacts/figures/). Each run has its own note in [`artifacts/`](artifacts/README.md), including a comparison of the Kaggle run with a local CPU run.
+H1 is supported: optical beats radar by +0.0728 macro-F1 (95% interval +0.0611 to +0.0856). H2 is not supported: fused equals optical (+0.0002, interval -0.0103 to +0.0097). H3 is not supported: only 1 of 5 expected-sensitive classes is proven (Permanent crops), while 3 of 4 robust classes are proven (Inland waters, Marine waters, Urban fabric). Figures and tables are in [`artifacts/v21/`](artifacts/v21/VERSION_NOTE.md). Earlier runs (pilot v15 and the 5-epoch run v20) are listed in [`artifacts/`](artifacts/README.md).
 
 ## Data
 

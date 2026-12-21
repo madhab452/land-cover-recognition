@@ -289,7 +289,7 @@ para(
 )
 
 # ---------------------------------------------------------------- 3
-h1("3. Research Questions and Expected Results")
+h1("3. Research Questions and Results")
 h2("3.1 Research Questions")
 para("RQ1. How accurate are radar-only, optical-only and fused CNNs on the same "
      "geographic split of BigEarthNet v2.0?")
@@ -301,168 +301,48 @@ para("H2. Fused is more accurate than both single-sensor models.")
 para("H3. Crop, pasture and shrub classes lose the most without optical images. "
      "Water and built-up classes lose the least.")
 
-h2("3.3 Expected Results")
+h2("3.3 Results")
 para(
-    "An interim run is already finished (Kaggle version 20). It used ResNet-50 with "
-    "ImageNet weights, 2 seeds (42, 1337) and 5 epochs on a Kaggle GPU (Tesla T4). "
-    "On the full test split (23,965 patches) it gave these scores (mean ± std over "
-    "the 2 seeds):"
+    "The main run is finished (Kaggle version 21). It used ResNet-50 with "
+    "ImageNet weights, 3 seeds (42, 1337, 2026) and up to 15 epochs on a Kaggle GPU "
+    "(Tesla T4). On the full test split (23,965 patches) it gave these scores "
+    "(mean ± std over the 3 seeds):"
 )
 table(
     ["Input", "Micro-F1", "Macro-F1", "mAP"],
     [
-        ["Optical (S2)", "0.7407 ± 0.0012", "0.6081 ± 0.0164", "0.6769 ± 0.0201"],
-        ["Radar (S1)", "0.6661 ± 0.0042", "0.5154 ± 0.0135", "0.5920 ± 0.0006"],
-        ["Fused (S1 + S2)", "0.7394 ± 0.0044", "0.6010 ± 0.0032", "0.6789 ± 0.0033"],
+        ["Optical (S2)", "0.7516 ± 0.0064", "0.6325 ± 0.0128", "0.6906 ± 0.0136"],
+        ["Radar (S1)", "0.6992 ± 0.0046", "0.5692 ± 0.0043", "0.6196 ± 0.0048"],
+        ["Fused (S1 + S2)", "0.7561 ± 0.0015", "0.6397 ± 0.0038", "0.6980 ± 0.0031"],
     ],
     widths=[130, 110, 110, 110],
     right_cols=(1, 2, 3),
 )
-caption("Table 3. Interim scores (ResNet-50, 2 seeds, 5 epochs, Kaggle version 20). "
-        "Not final results. Source: kaggle_output_v20/artifacts/RESULTS.md.")
-para("In the interim run, optical beats radar (H1 supported: macro-F1 difference "
-     "+0.0907, 95% interval +0.0736 to +0.1077). Fused is not above optical "
-     "(H2 not supported: -0.0102 against optical). H3 is supported: the sensitive "
-     "classes lose most without optical, and water loses little. Four of six runs "
-     "were still improving at epoch 5. We expect the following from the full runs "
-     "(more epochs, 3 seeds, GPU):")
+caption("Table 3. Test scores (ResNet-50, 3 seeds, up to 15 epochs, Kaggle version 21). "
+        "Source: artifacts/v21/artifacts/RESULTS.md.")
+para("Optical beats radar (H1 supported: macro-F1 difference +0.0728, 95% interval "
+     "+0.0611 to +0.0856). Fused is not above optical (H2 not supported: difference "
+     "+0.0002, interval -0.0103 to +0.0097). Fused is above radar by +0.0730. "
+     "H3 is not supported: only 1 of 5 sensitive classes is proven (Permanent crops, "
+     "loss 0.204), while 3 of 4 robust classes are proven (Inland waters, Marine "
+     "waters, Urban fabric). In the earlier 5-epoch run (version 20) all scores were "
+     "lower, and H3 was supported. Longer training raised every score, most for radar "
+     "(macro-F1 +0.054). Two of three radar runs and one of three fused runs show "
+     "overfitting (train-validation gap 0.07 to 0.13).")
+para("What this means for the proposal:")
 bullets([
-    "Scores rise for all models, because the interim run did not reach convergence.",
-    "Fused may reach or pass optical once training has converged. Radar-only stays the weakest input.",
-    "The radar-only loss is largest for crop, pasture, shrub and wetland classes, "
-    "and smallest for Marine waters and Inland waters.",
+    "Radar-only stays the weakest input, but it keeps most of the accuracy (micro-F1 0.6992 against 0.7516).",
+    "Fusion gives no measurable gain over optical when optical is available. Radar matters when optical is missing.",
+    "Permanent crops, natural grassland and coastal wetlands lose the most without optical. Marine and inland waters lose little.",
     "Rare classes stay hard. Macro-F1 stays well below micro-F1.",
 ])
-para("These are expectations, not results. The hypotheses are tested with paired "
-     "bootstrap confidence intervals, and we report them even if they fail.")
 
-# ---------------------------------------------------------------- 4
-h1("4. Proposed Methodology")
-h2("4.1 Research Design")
-para(
-    "This is a controlled, quantitative experiment with three models: "
-    "one ResNet-50 for each input (optical, radar, fused). Only the input channels change. "
-    "Data split, preprocessing, augmentation, loss, optimiser and schedule are "
-    "the same. Each model is trained with three random seeds (42, 1337, 2026)."
-)
-h2("4.2 Data Preprocessing")
-bullets([
-    "Loading: each patch is read from a compressed NumPy file (optical: 10 × 120 × 120, radar: 2 × 120 × 120).",
-    "Optical: reflectance = digital number / 10,000, clipped to [0, 1]. The 20 m bands are already resampled to the 120 × 120 grid.",
-    "Radar: backscatter in dB, clipped to [-50, 10].",
-    "Resizing: all patches already have the same 120 × 120 size, so no resizing is needed. "
-    "For ResNet-50 we keep 120 × 120, because it uses global pooling. We do not resize to 224 × 224, "
-    "because that would only add computation.",
-    "Normalisation: each band is standardised with its mean and standard deviation, computed on training patches only.",
-    "Labels: a 19-element 0/1 vector for each patch.",
-])
-h2("4.3 Train, Validation and Test Split")
-para(
-    "We use the official BigEarthNet v2.0 geographic split: 47,573 train, 24,469 "
-    "validation and 23,965 test patches. The split follows geography, so the test "
-    "areas are not near the training areas. The validation set is used for early "
-    "stopping, learning-rate control and threshold choice. The test set is used "
-    "once, for the final scores."
-)
-h2("4.4 Data Augmentation")
-para(
-    "Random horizontal and vertical flips and random 90° rotations, applied to "
-    "the training set only and in the same way to all bands of a patch. We do "
-    "not use colour jitter, because the bands are measurements, not colours. "
-    "We also do not use random crops, because they can remove part of the land cover."
-)
-h2("4.5 CNN Model Design and Transfer Learning")
-para(
-    "ResNet-50 (He et al., 2016) with ImageNet weights (Deng et al., 2009). "
-    "The first convolution is replaced to accept 10, 2 or 12 channels. When there "
-    "are three or more channels, the first three copy the pretrained RGB filters and the others "
-    "start from the mean of those filters. With two channels, both start from that mean. The "
-    "last layer is replaced with 19 outputs. All layers are fine-tuned. We chose "
-    "ResNet-50 because the BigEarthNet v2.0 authors also use it, so our scores "
-    "can be checked against theirs. This model is already implemented in our "
-    "notebook (land_cover.ipynb)."
-)
-h2("4.6 Training Setup")
-table(
-    ["Setting", "Value"],
-    [
-        ["Loss", "Binary cross-entropy with logits on 19 sigmoid outputs (class weights tested as an extra)"],
-        ["Optimiser", "AdamW (Loshchilov & Hutter, 2019), learning rate 1e-3, weight decay 1e-4 "
-                      "(ResNet-50 fine-tuning also tested at 3e-4)"],
-        ["Schedule", "Halve the learning rate after 3 epochs without gain in validation micro-F1"],
-        ["Epochs", "At most 15, with early stopping after 7 epochs without gain"],
-        ["Batch size", "128 on GPU"],
-        ["Seeds", "42, 1337, 2026"],
-        ["Hardware", "Kaggle notebook with one NVIDIA T4 GPU, mixed precision"],
-        ["Framework", "PyTorch"],
-    ],
-    widths=[110, 360],
-)
-caption("Table 4. Training settings. All three models use the same recipe.")
-h2("4.7 Evaluation Metrics")
-bullets([
-    "Overall: micro-F1, macro-F1, mean average precision (mAP), subset accuracy (all 19 labels right) and Hamming accuracy (share of correct label decisions).",
-    "Per class: precision, recall, F1 and average precision for each of the 19 classes (scikit-learn classification report).",
-    "Confusion matrix: for a multi-label task we give a 2 × 2 matrix for each class (true/false positive/negative). "
-    "We also give a 19 × 19 co-occurrence error matrix that shows which classes are predicted when another class is true.",
-    "ROC curves and AUC for each class.",
-    "Sensor loss per class: ΔF1 = F1(fused) − F1(single sensor). The class ranking answers RQ2.",
-    "Uncertainty: mean and standard deviation over three seeds, and paired bootstrap 95% confidence intervals over the test patches.",
-])
-h2("4.8 Explainability and Error Analysis")
-para(
-    "Grad-CAM (Selvaraju et al., 2017) shows which parts of a patch drive a "
-    "prediction. We make Grad-CAM maps for correct and wrong cases of the best "
-    "optical, radar and fused models. Error analysis lists the classes with the "
-    "most false positives and false negatives, and checks them against class "
-    "frequency."
-)
-# ---------------------------------------------------------------- 5
-h1("5. Expected Figures and Tables")
-table(
-    ["#", "Item", "Purpose"],
-    [
-        ["F1", "Class distribution by split (bar chart)", "Show the imbalance"],
-        ["F2", "Example patches: optical, radar and labels", "Show the data"],
-        ["F3", "Accuracy / loss curves for each model", "Show training and over-fitting"],
-        ["F4", "Overall metrics by model and input (with intervals)", "Answer RQ1"],
-        ["F5", "Per-class F1 for each model (bars and heat map)", "Answer RQ2"],
-        ["F6", "Class ranking by sensor loss (ΔF1)", "Answer RQ2 and test H3"],
-        ["F7", "Confusion matrices (per class and co-occurrence)", "Show error types"],
-        ["F8", "ROC curves", "Compare models without a fixed threshold"],
-        ["F9", "Grad-CAM maps", "Show what the model looks at"],
-        ["T1", "Overall scores by input (ResNet-50, mean ± std over seeds)", "Answer RQ1"],
-        ["T2", "Classification report (precision, recall, F1, support)", "Detailed per-class result"],
-        ["T3", "Hypothesis table H1 to H3 with verdicts", "Summary of findings"],
-        ["T4", "Parameters, training time and inference time per model", "Cost of each model"],
-    ],
-    widths=[30, 280, 160],
-)
-caption("Table 5. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
-
-# ---------------------------------------------------------------- 6
-h1("6. Code and Repository Plan")
-para("The code follows this proposal and runs top to bottom in one notebook "
-     "(land_cover.ipynb). The notebook covers:")
-bullets([
-    "dataset loading, preprocessing, normalisation and the train / validation / test split;",
-    "augmentation, model definition (ResNet-50) and training;",
-    "evaluation: accuracy/loss curves, confusion matrices, classification report, ROC curves;",
-    "Grad-CAM maps and error analysis;",
-    "saving all figures and tables to artifacts/.",
-])
-para("The GitHub repository will contain: the notebook, the Kaggle link, dataset "
-     "information, a README with run instructions, a LICENSE, requirements, "
-     "output figures and this proposal. A Zenodo DOI (10.5281/zenodo.25492135) "
-     "is created for each tagged release.")
-
-# ---------------------------------------------------------------- 7
 h1("7. Risks and Limitations")
 bullets([
     "We use 20% of the data. Rare classes have few test patches, so their scores are uncertain.",
     "Results are for Europe, 2017 to 2018, one date per place. Labels come from the CORINE map and can contain errors.",
     "GPU time on Kaggle is limited. If three models with three seeds do not fit, we reduce seeds first and say so.",
-    "The interim scores are from 5 epochs and 2 seeds and are not final.",
+    "Three seeds give a small sample. Differences below about 0.01 macro-F1 cannot be told apart from seed noise.",
 ])
 
 # ---------------------------------------------------------------- 8

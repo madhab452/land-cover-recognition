@@ -1,0 +1,31 @@
+input,missed_class,predicted_instead,patches,share_of_missed
+Optical (S2),"Transitional woodland, shrub","Land principally occupied by agriculture, with significant areas of natural vegetation",305,0.10374149659863946
+Optical (S2),Pastures,Arable land,305,0.1782583284628872
+Optical (S2),"Land principally occupied by agriculture, with significant areas of natural vegetation","Transitional woodland, shrub",290,0.11812627291242363
+Optical (S2),"Transitional woodland, shrub",Mixed forest,263,0.08945578231292517
+Optical (S2),"Transitional woodland, shrub",Complex cultivation patterns,245,0.08333333333333333
+Optical (S2),"Land principally occupied by agriculture, with significant areas of natural vegetation",Mixed forest,240,0.09775967413441955
+Optical (S2),Broad-leaved forest,"Land principally occupied by agriculture, with significant areas of natural vegetation",237,0.12172573189522343
+Optical (S2),"Land principally occupied by agriculture, with significant areas of natural vegetation",Arable land,228,0.09287169042769858
+Optical (S2),Mixed forest,Broad-leaved forest,223,0.15273972602739727
+Optical (S2),Broad-leaved forest,"Transitional woodland, shrub",215,0.11042629686697483
+Radar (S1),Mixed forest,Broad-leaved forest,451,0.21173708920187792
+Radar (S1),Coniferous forest,Broad-leaved forest,443,0.23121085594989563
+Radar (S1),Pastures,Arable land,422,0.19147005444646098
+Radar (S1),"Transitional woodland, shrub",Arable land,419,0.11606648199445983
+Radar (S1),"Transitional woodland, shrub",Broad-leaved forest,379,0.10498614958448753
+Radar (S1),"Land principally occupied by agriculture, with significant areas of natural vegetation","Transitional woodland, shrub",363,0.12474226804123711
+Radar (S1),"Transitional woodland, shrub",Mixed forest,345,0.09556786703601108
+Radar (S1),Pastures,Broad-leaved forest,335,0.15199637023593465
+Radar (S1),"Transitional woodland, shrub","Land principally occupied by agriculture, with significant areas of natural vegetation",332,0.09196675900277008
+Radar (S1),"Land principally occupied by agriculture, with significant areas of natural vegetation",Mixed forest,293,0.1006872852233677
+Fused (S1+S2),"Transitional woodland, shrub","Land principally occupied by agriculture, with significant areas of natural vegetation",313,0.1023879620543016
+Fused (S1+S2),"Transitional woodland, shrub",Mixed forest,302,0.09878966306836769
+Fused (S1+S2),Pastures,Arable land,279,0.17243510506798518
+Fused (S1+S2),"Land principally occupied by agriculture, with significant areas of natural vegetation","Transitional woodland, shrub",264,0.1064516129032258
+Fused (S1+S2),"Transitional woodland, shrub",Broad-leaved forest,256,0.08374223094537128
+Fused (S1+S2),"Land principally occupied by agriculture, with significant areas of natural vegetation",Mixed forest,235,0.09475806451612903
+Fused (S1+S2),"Transitional woodland, shrub",Arable land,225,0.07360157016683022
+Fused (S1+S2),"Land principally occupied by agriculture, with significant areas of natural vegetation",Arable land,222,0.08951612903225807
+Fused (S1+S2),Mixed forest,Broad-leaved forest,216,0.14733969986357434
+Fused (S1+S2),"Transitional woodland, shrub",Complex cultivation patterns,213,0.06967615309126594

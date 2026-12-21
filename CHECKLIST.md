@@ -3,7 +3,7 @@
 Due: **22 December 2026, 22:59** (Teams). Only one student of the group submits.
 Submission title: `Phase 2 - Proposal and Code Implementation - <Your Name>`
 
-**Status on 21 Dec 2026: 50 done, 17 to do (custom CNN and front end dropped).** Kaggle v21 (GPU T4, 3 seeds, 15 epochs) is running. PR #4 (release) is open. Zenodo DOI is in the README, proposal and `CITATION.cff`. Biggest gaps: v21 results, new release, Teams submission.
+**Status on 21 Dec 2026: 53 done, 14 to do (custom CNN and front end dropped).** Kaggle v21 (GPU T4, 3 seeds, 15 epochs) finished and is in `artifacts/v21/`. PR #4 (release) is open. Zenodo DOI is in the README, proposal and `CITATION.cff`. Biggest gaps: merge PR #4, new release, Teams submission.
 
 Tick a box when the item is done and checked. `[x]` = already true today (21 Dec 2026).
 
@@ -25,10 +25,10 @@ Version history and what each run did: `artifacts/README.md`.
 - [x] Evaluation metrics
 - [x] Expected figures and tables
 - [ ] Read it once; check the numbers against `artifacts/<latest>/artifacts/` after the final run
-- [x] Table 3 updated to Kaggle v20 (2 seeds, 5 epochs) and labelled "interim"
+- [x] Table 3 updated to Kaggle v21 (3 seeds, 15 epochs)
 - [x] Training table (4.6) says 15 epochs, 3 seeds
 - [x] Submission copy built into `assignement/Phase2_Proposal_Group24.docx` (run `proposal/build_proposal_pm.py`)
-- [ ] After v21: replace Table 3 with the v21 scores; update H1 to H3 verdicts and the "interim" wording
+- [x] v21 scores in Table 3; H1 supported, H2 and H3 not supported; "interim" wording removed
 - [x] Zenodo DOI filled in (10.5281/zenodo.25492135)
 - [x] Kaggle notebook link is in the proposal (the notebook is now public)
 - [ ] Open `assignement/Phase2_Proposal_Group24.pdf` (already exported) and check the layout
@@ -55,8 +55,8 @@ Still to do:
 - [x] Classification report (precision, recall, F1, support per class)
 - [x] Subset accuracy and Hamming accuracy next to F1
 - [x] Notebook set to `epochs = 15`, `seeds = (42, 1337, 2026)`, `batch_size = 128`; pushed to Kaggle as **v21** (GPU T4 x2, only the first GPU is used). About 6 h
-- [ ] v21 finished and the log shows `cuda`
-- [ ] Download v21 output to `kaggle_output_v21`, add `artifacts/v21/` with a version note, update `artifacts/README.md`
+- [x] v21 finished (status COMPLETE, no errors; about 40 to 60 min per run). The log is JSON-wrapped, so `cuda` is not greppable; the run times fit a GPU
+- [x] v21 output downloaded; `artifacts/v21/` added with a version note; `artifacts/README.md` updated
 - [x] Logs: progress bars and summary tables are printed; the per-epoch log of each run is a table with the first 5 and last 5 epochs. The notebook file has no saved outputs. Note: Kaggle v21 ran the earlier quiet version (same code, fewer prints)
 - [x] Extras: ROC curves, Grad-CAM maps, error analysis (figures 10 to 12)
 - [ ] Notebook runs top to bottom on Kaggle with no manual edits (new cells 8b and 8c were tested locally on the v20 output only)
