@@ -17,7 +17,9 @@ This is a work in progress. The results below are from a **pilot** (1 seed, 3 ep
 
 What is done: dataset loading, preprocessing, train/validation/test split, augmentation, ResNet-50 (ImageNet transfer learning) on three inputs, evaluation (micro/macro-F1, mAP, bootstrap intervals), training curves, per-class ranking by sensor loss, saved figures.
 
-What is not done yet: the custom CNN trained from scratch, confusion matrices, classification report, Grad-CAM, ROC curves, the front end. See [`CHECKLIST.md`](CHECKLIST.md).
+Also done (computed from the Kaggle v20 run, see [`artifacts/v20/`](artifacts/v20/VERSION_NOTE.md)): classification report, subset and Hamming accuracy, confusion matrices, ROC curves, error analysis, Grad-CAM.
+
+What is not done yet: the final run (more epochs, 3 seeds). We dropped the from-scratch CNN and the front end. See [`CHECKLIST.md`](CHECKLIST.md).
 
 ## Results so far (pilot)
 

@@ -3,9 +3,9 @@
 Due: **22 December 2026, 22:59** (Teams). Only one student of the group submits.
 Submission title: `Phase 2 - Proposal and Code Implementation - <Your Name>`
 
-**Status on 19 Dec 2026: 34 done, 28 to do.** Pushed to GitHub: Kaggle v15 code and output, proposal, checklist. Biggest gaps: custom CNN, confusion matrix, classification report, a larger final run, Zenodo DOI.
+**Status on 21 Dec 2026: 41 done, 17 to do (custom CNN and front end dropped).** Kaggle v20 (GPU, 2 seeds, 5 epochs) is finished locally in `kaggle_output_v20/`. The submission proposal is in `assignement/` (docx and PDF). Biggest gaps: custom CNN, confusion matrix, classification report, a larger final run, Zenodo DOI.
 
-Tick a box when the item is done and checked. `[x]` = already true today (19 Dec 2026).
+Tick a box when the item is done and checked. `[x]` = already true today (21 Dec 2026).
 
 Version history and what each run did: `artifacts/README.md`.
 
@@ -25,10 +25,11 @@ Version history and what each run did: `artifacts/README.md`.
 - [x] Evaluation metrics
 - [x] Expected figures and tables
 - [ ] Read it once; check the numbers against `artifacts/<latest>/artifacts/` after the final run
-- [x] Pilot scores (Table 3) updated to Kaggle v15 and labelled "pilot"
+- [x] Table 3 updated to Kaggle v20 (2 seeds, 5 epochs) and labelled "interim"
+- [x] Submission copy built into `assignement/Phase2_Proposal_Group24.docx` (run `proposal/build_proposal_pm.py`)
 - [ ] After the final run: replace Table 3 with the final scores
 - [ ] Fill in the Zenodo DOI and the public Kaggle notebook link
-- [ ] Export to PDF and check the layout
+- [ ] Open `assignement/Phase2_Proposal_Group24.pdf` (already exported) and check the layout
 
 ## B. Code (`land_cover.ipynb`)
 
@@ -46,23 +47,20 @@ Already in the notebook:
 
 Still to do:
 
-- [ ] Custom CNN from scratch (4 conv blocks, as in proposal §4.5), for all three inputs
-- [ ] Transfer-learning comparison: ResNet-50 vs custom CNN in one table
-- [ ] Confusion matrices (per class 2 × 2, plus 19 × 19 co-occurrence)
-- [ ] Classification report (precision, recall, F1, support per class)
-- [ ] Subset accuracy and Hamming accuracy next to F1
-- [ ] Final run: `epochs = 30`, `seeds = (42, 1337, 2026)`, `batch_size = 128` on Kaggle GPU (see `todo_note.pdf`)
-- [ ] Extras: ROC curves, Grad-CAM maps, error analysis
-- [ ] Notebook runs top to bottom on Kaggle with no manual edits
+- [x] Transfer learning: ResNet-50 with ImageNet weights, all three inputs
+- ~~Custom CNN from scratch and the comparison table~~ dropped by decision on 21 Dec 2026; removed from the proposal (RQ3, H4)
+- [x] Confusion matrices (per class 2 × 2, plus 19 × 19 co-occurrence), figures 08 and 09
+- [x] Classification report (precision, recall, F1, support per class)
+- [x] Subset accuracy and Hamming accuracy next to F1
+- [ ] Final run (v20 was only 2 seeds, 5 epochs; four of six runs were still improving): `epochs = 15`, `seeds = (42, 1337, 2026)` (about 6 h on a T4; notebook is already set to this), `batch_size = 128` on Kaggle GPU (see `todo_note.pdf`)
+- [x] Extras: ROC curves, Grad-CAM maps, error analysis (figures 10 to 12)
+- [ ] Notebook runs top to bottom on Kaggle with no manual edits (new cells 8b and 8c were tested locally on the v20 output only)
 - [ ] Clear outputs of old runs, then re-run so figures match the code
-- [ ] Keep `kaggle_push/land_cover.ipynb` in sync with `land_cover.ipynb`
+- [x] Keep `kaggle_push/land_cover.ipynb` in sync with `land_cover.ipynb` (synced 21 Dec; repeat after any edit)
 
 ## C. Front end (SE students only)
 
-- [ ] Small web app (Streamlit or Gradio): pick a patch, pick input type, show predictions
-- [ ] Show Grad-CAM overlay
-- [ ] Put it in `app/` with its own run instructions
-- [ ] Save the best model weights the app needs (or document how to get them)
+Skipped by decision on 21 Dec 2026. Removed from the proposal.
 
 ## D. GitHub repository (https://github.com/madhab452/land-cover-recognition)
 
