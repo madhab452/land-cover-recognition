@@ -57,7 +57,7 @@ Still to do:
 - [x] Notebook set to `epochs = 15`, `seeds = (42, 1337, 2026)`, `batch_size = 128`; pushed to Kaggle as **v21** (GPU T4 x2, only the first GPU is used). About 6 h
 - [ ] v21 finished and the log shows `cuda`
 - [ ] Download v21 output to `kaggle_output_v21`, add `artifacts/v21/` with a version note, update `artifacts/README.md`
-- [x] Quiet logs: no progress bars or tables; first 5 and last 5 epochs only
+- [x] Logs: progress bars and summary tables are printed; the per-epoch log of each run is a table with the first 5 and last 5 epochs. The notebook file has no saved outputs. Note: Kaggle v21 ran the earlier quiet version (same code, fewer prints)
 - [x] Extras: ROC curves, Grad-CAM maps, error analysis (figures 10 to 12)
 - [ ] Notebook runs top to bottom on Kaggle with no manual edits (new cells 8b and 8c were tested locally on the v20 output only)
 - [ ] Check that the v21 figures match the code (including `03_training_curves.png`: loss against epoch)
