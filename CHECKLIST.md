@@ -1,7 +1,7 @@
 # Phase 2 checklist: Pattern Recognition project
 
 Due: **22 December 2026, 22:59** (Teams). Only one student of the group submits.
-Submission title: `Phase 2 - Proposal and Code Implementation - <Your Name>`
+Submission title: `Phase 2 - Proposal and Code Implementation - Madhab Acarya`
 
 **Status on 21 Dec 2026: 53 done, 14 to do (custom CNN and front end dropped).** Kaggle v21 (GPU T4, 3 seeds, 15 epochs) finished and is in `artifacts/v21/`. PR #4 (release) is open. Zenodo DOI is in the README, proposal and `CITATION.cff`. Biggest gaps: merge PR #4, new release, Teams submission.
 
