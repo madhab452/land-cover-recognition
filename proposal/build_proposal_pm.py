@@ -1,4 +1,4 @@
-"""Build proposal/proposal_pm.docx (Pattern Recognition, Phase 2 proposal).
+"""Build proposal/proposal_zwanzigzwei.docx (Pattern Recognition, Phase 2 proposal).
 
 Reuses proposal_arm.docx as a style template (fonts, headings, footer, page
 setup), clears its body and writes the Phase 2 content.
@@ -20,7 +20,7 @@ from docx.shared import Pt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TEMPLATE = HERE / "proposal_arm.docx"
-OUT = ROOT / "assignement" / "Phase2_Proposal_Group24.docx"
+OUT = HERE / "proposal_zwanzigzwei.docx"
 FONT = "Times New Roman"
 
 GITHUB = "https://github.com/madhab452/land-cover-recognition"
@@ -67,6 +67,8 @@ def h2(text):
 
 def para(text, bold_lead=None, italic=False, size=None):
     p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p.paragraph_format.line_spacing = 1.2
     p.paragraph_format.space_after = Pt(6)
     if bold_lead:
         _font(p.add_run(bold_lead), size, True)
@@ -77,9 +79,11 @@ def para(text, bold_lead=None, italic=False, size=None):
 def bullets(items):
     for item in items:
         p = doc.add_paragraph()
-        p.paragraph_format.left_indent = Pt(18)
-        p.paragraph_format.first_line_indent = Pt(-12)
-        p.paragraph_format.space_after = Pt(2)
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.paragraph_format.line_spacing = 1.2
+        p.paragraph_format.left_indent = Pt(36)
+        p.paragraph_format.first_line_indent = Pt(-18)
+        p.paragraph_format.space_after = Pt(4)
         _font(p.add_run("•  " + item))
 
 
@@ -96,12 +100,12 @@ def _borders(table):
         e = OxmlElement(f"w:{edge}")
         e.set(qn("w:val"), "single")
         e.set(qn("w:sz"), "4")
-        e.set(qn("w:color"), "808080")
+        e.set(qn("w:color"), "000000")
         b.append(e)
     tblPr.append(b)
 
 
-def _shade(cell, fill="E7EBF3"):
+def _shade(cell, fill="D9E2F3"):
     tcPr = cell._tc.get_or_add_tcPr()
     s = OxmlElement("w:shd")
     s.set(qn("w:val"), "clear")
@@ -115,7 +119,7 @@ def table(header, rows, widths=None, size=9.5, right_cols=()):
     for i, text in enumerate(header):
         c = t.rows[0].cells[i]
         c.text = ""
-        _font(c.paragraphs[0].add_run(text), size, True)
+        _font(c.paragraphs[0].add_run(text), size)
         _shade(c)
     for r in rows:
         cells = t.add_row().cells
@@ -141,18 +145,24 @@ total_row = counts.pop()  # the TOTAL line
 assert total_row["labels"] == "TOTAL"
 
 # ---------------------------------------------------------------- title
-doc.add_paragraph()
-center("Pattern Recognition · Project Phase 2", 12)
-center("Proposal and Code Implementation", 14, True)
+def cover_line(text, size=12, bold=False, after=10, before=None):
+    p = center(text, size, bold)
+    p.paragraph_format.space_after = Pt(after)
+    if before is not None:
+        p.paragraph_format.space_before = Pt(before)
+    return p
+
+
+cover_line("Pattern Recognition (Project Phase 2)", 12, before=100)
+cover_line("Proposal", 14, True, after=30)
 p = doc.add_paragraph(style="Title")
-_font(p.add_run("Land-Cover Recognition When Optical Imagery Is Unavailable:"))
-center("Transfer Learning with ResNet-50 on Radar, Optical and Fused "
-       "BigEarthNet v2.0 Images", 15, True)
-center("Group 24: Lumbini Bros", 12)
-center("Team lead: Madhab Acharya", 12)
-center("Members: Madhab Acharya, Paras Ayer", 12)
-center("Phase 2 submission: December 2026", 12)
-center(f"GitHub: {GITHUB}", 10.5)
+_font(p.add_run("Land-Cover Recognition When Optical Imagery Is Unavailable"))
+p.paragraph_format.space_after = Pt(30)
+cover_line("Group 24: Lumbini Bros", before=40)
+cover_line("Team lead: Madhab Acharya")
+cover_line("Members: Madhab Acharya, Paras Ayer")
+cover_line("Submission date: 22 December 2026")
+doc.add_page_break()
 
 # ---------------------------------------------------------------- abstract
 h1("Abstract")
@@ -167,13 +177,11 @@ para(
     "and the official geographic split. We report accuracy, F1 score, mean "
     "average precision, confusion matrices, ROC curves and Grad-CAM maps. We "
     "also rank the 19 classes by how much accuracy they lose when one sensor "
-    "is removed. The code runs on a Kaggle notebook and is stored in a public "
-    "GitHub repository."
+    "is removed."
 )
 para(
-    "Keywords: remote sensing, Sentinel-1, Sentinel-2, CNN, transfer learning, "
-    "multi-label classification, data fusion, Grad-CAM, BigEarthNet.",
-    italic=True,
+    "The keywords are: remote sensing, Sentinel-1, Sentinel-2, CNN, transfer learning, "
+    "multi-label classification, data fusion, Grad-CAM, BigEarthNet."
 )
 
 # ---------------------------------------------------------------- 1
@@ -206,12 +214,6 @@ para(
     "studies report one overall score. They do not show which land types "
     "suffer most when a sensor is missing."
 )
-para(
-    "This is Phase 2 of the project that we proposed in Advanced Research "
-    "Methodologies. The research question stays the same. In this phase we add "
-    "what the Pattern Recognition course asks for: a CNN with transfer "
-    "learning, a full evaluation and complete, reproducible code."
-)
 
 h2("1.3 Problem Statement")
 para(
@@ -220,7 +222,7 @@ para(
     "multi-label problem. The input can be an optical image, a radar image or "
     "both. We do not know (a) how much accuracy a CNN loses when the optical "
     "image is missing, and (b) which classes lose the most. This project "
-    "answers these two questions with one controlled experiment."
+    "will answer these two questions with one controlled experiment."
 )
 
 h2("1.4 Scope")
@@ -238,10 +240,6 @@ para("BigEarthNet v2.0, also called reBEN (Clasen et al., 2025). Links:")
 bullets([
     f"Official site: {BEN_SITE}",
     f"Public mirror used to build our sample: {BEN_MIRROR}",
-    f"Our 20% sample, repacked for Kaggle: {KAGGLE_DATASET}",
-    f"Code (GitHub): {GITHUB}",
-    f"Kaggle notebook: {KAGGLE_NOTEBOOK}",
-    "Zenodo DOI for the GitHub repository: https://doi.org/10.5281/zenodo.25492135",
 ])
 para("BigEarthNet v2.0 is released under the CDLA-Permissive-1.0 licence. It has "
      "no personal data.")
@@ -280,7 +278,7 @@ rows.append(["Total label occurrences", f'{int(total_row["train"]):,}', f'{int(t
              f'{int(total_row["test"]):,}'])
 table(["Class", "Train", "Validation", "Test"], rows, widths=[290, 60, 60, 60], right_cols=(1, 2, 3))
 caption("Table 2. Patches per class and split in the 20% sample "
-        "(source: artifacts/v15/artifacts/class_counts_by_split.csv).")
+        "(computed from the official split files).")
 para(
     "Because of this imbalance, we report macro-F1 and per-class scores next to "
     "micro-F1. Rare classes, for example Coastal wetlands (23 test patches) and "
@@ -289,7 +287,7 @@ para(
 )
 
 # ---------------------------------------------------------------- 3
-h1("3. Research Questions and Results")
+h1("3. Research Questions and Expected Results")
 h2("3.1 Research Questions")
 para("RQ1. How accurate are radar-only, optical-only and fused CNNs on the same "
      "geographic split of BigEarthNet v2.0?")
@@ -301,44 +299,20 @@ para("H2. Fused is more accurate than both single-sensor models.")
 para("H3. Crop, pasture and shrub classes lose the most without optical images. "
      "Water and built-up classes lose the least.")
 
-h2("3.3 Results")
+h2("3.3 Expected Results")
 para(
-    "The main run is finished (Kaggle version 21). It used ResNet-50 with "
-    "ImageNet weights, 3 seeds (42, 1337, 2026) and up to 15 epochs on a Kaggle GPU "
-    "(Tesla T4). On the full test split (23,965 patches) it gave these scores "
-    "(mean ± std over the 3 seeds):"
+    "We expect the following. They are expectations, not results. We will test them "
+    "on the full test split with paired bootstrap 95% confidence intervals and will "
+    "report them even when they fail."
 )
-table(
-    ["Input", "Micro-F1", "Macro-F1", "mAP"],
-    [
-        ["Optical (S2)", "0.7516 ± 0.0064", "0.6325 ± 0.0128", "0.6906 ± 0.0136"],
-        ["Radar (S1)", "0.6992 ± 0.0046", "0.5692 ± 0.0043", "0.6196 ± 0.0048"],
-        ["Fused (S1 + S2)", "0.7561 ± 0.0015", "0.6397 ± 0.0038", "0.6980 ± 0.0031"],
-    ],
-    widths=[130, 110, 110, 110],
-    right_cols=(1, 2, 3),
-)
-caption("Table 3. Test scores (ResNet-50, 3 seeds, up to 15 epochs, Kaggle version 21). "
-        "Source: artifacts/v21/artifacts/RESULTS.md.")
-para("Optical beats radar (H1 supported: macro-F1 difference +0.0728, 95% interval "
-     "+0.0611 to +0.0856). Fused is not above optical (H2 not supported: difference "
-     "+0.0002, interval -0.0103 to +0.0097). Fused is above radar by +0.0730. "
-     "H3 is not supported: only 1 of 5 sensitive classes is proven (Permanent crops, "
-     "loss 0.204), while 3 of 4 robust classes are proven (Inland waters, Marine "
-     "waters, Urban fabric). In the earlier 5-epoch run (version 20) all scores were "
-     "lower, and H3 was supported. Longer training raised every score, most for radar "
-     "(macro-F1 +0.054). Two of three radar runs and one of three fused runs show "
-     "overfitting (train-validation gap 0.07 to 0.13).")
-para("What this means for the proposal:")
 bullets([
-    "Radar-only stays the weakest input, but it keeps most of the accuracy (micro-F1 0.6992 against 0.7516).",
-    "Fusion gives no measurable gain over optical when optical is available. Radar matters when optical is missing.",
-    "Permanent crops, natural grassland and coastal wetlands lose the most without optical. Marine and inland waters lose little.",
-    "Rare classes stay hard. Macro-F1 stays well below micro-F1.",
+    "H1: Optical-only scores clearly above radar-only, because optical bands carry colour and vegetation information that radar lacks.",
+    "H2: Fused scores above radar-only. Against optical-only we expect a small gain at most, because the optical bands already hold most of the information.",
+    "H3: Crop, pasture and shrub classes lose the most without optical images. Water and built-up classes lose the least, because radar sees their shape and roughness well.",
+    "Radar-only stays the weakest input, but it keeps most of the accuracy of the optical model.",
+    "Rare classes stay hard. Macro-F1 stays well below micro-F1, and rare classes have wide confidence intervals.",
+    "Training can overfit when it runs for many epochs, so we watch the gap between training and validation scores and use early stopping.",
 ])
-
-para("The hypotheses are tested with paired bootstrap confidence intervals, "
-     "and we report them even when they fail (H2 and H3 did).")
 
 # ---------------------------------------------------------------- 4
 h1("4. Proposed Methodology")
@@ -347,7 +321,7 @@ para(
     "This is a controlled, quantitative experiment with three models: "
     "one ResNet-50 for each input (optical, radar, fused). Only the input channels change. "
     "Data split, preprocessing, augmentation, loss, optimiser and schedule are "
-    "the same. Each model is trained with three random seeds (42, 1337, 2026)."
+    "the same. Each model will be trained with three random seeds (42, 1337, 2026)."
 )
 h2("4.2 Data Preprocessing")
 bullets([
@@ -383,7 +357,7 @@ para(
     "start from the mean of those filters. With two channels, both start from that mean. The "
     "last layer is replaced with 19 outputs. All layers are fine-tuned. We chose "
     "ResNet-50 because the BigEarthNet v2.0 authors also use it, so our scores "
-    "can be checked against theirs. This model is already implemented in our "
+    "can be checked against theirs. We will implement it in one "
     "notebook (land_cover.ipynb)."
 )
 h2("4.6 Training Setup")
@@ -402,7 +376,7 @@ table(
     ],
     widths=[110, 360],
 )
-caption("Table 4. Training settings. All three models use the same recipe.")
+caption("Table 3. Training settings. All three models use the same recipe.")
 h2("4.7 Evaluation Metrics")
 bullets([
     "Overall: micro-F1, macro-F1, mean average precision (mAP), subset accuracy (all 19 labels right) and Hamming accuracy (share of correct label decisions).",
@@ -416,8 +390,8 @@ bullets([
 h2("4.8 Explainability and Error Analysis")
 para(
     "Grad-CAM (Selvaraju et al., 2017) shows which parts of a patch drive a "
-    "prediction. We make Grad-CAM maps for correct and wrong cases of the best "
-    "optical, radar and fused models. Error analysis lists the classes with the "
+    "prediction. We will make Grad-CAM maps for correct and wrong cases of the best "
+    "optical, radar and fused models. Error analysis will list the classes with the "
     "most false positives and false negatives, and checks them against class "
     "frequency."
 )
@@ -442,12 +416,12 @@ table(
     ],
     widths=[30, 280, 160],
 )
-caption("Table 5. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
+caption("Table 4. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
 
 # ---------------------------------------------------------------- 6
 h1("6. Code and Repository Plan")
-para("The code follows this proposal and runs top to bottom in one notebook "
-     "(land_cover.ipynb). The notebook covers:")
+para("The code will follow this proposal and run top to bottom in one notebook "
+     "(land_cover.ipynb). The notebook will cover:")
 bullets([
     "dataset loading, preprocessing, normalisation and the train / validation / test split;",
     "augmentation, model definition (ResNet-50) and training;",
@@ -455,10 +429,11 @@ bullets([
     "Grad-CAM maps and error analysis;",
     "saving all figures and tables to artifacts/.",
 ])
-para("The GitHub repository will contain: the notebook, the Kaggle link, dataset "
-     "information, a README with run instructions, a LICENSE, requirements, "
-     "output figures and this proposal. A Zenodo DOI (10.5281/zenodo.25492135) "
-     "is created for each tagged release.")
+para("The code will be published in a public GitHub repository and a Kaggle "
+     "notebook, with the dataset packed as a Kaggle dataset. The repository will "
+     "contain: the notebook, dataset information, a README with run instructions, "
+     "a LICENSE, requirements, output figures and this proposal. A Zenodo DOI "
+     "will be created for each tagged release.")
 
 # ---------------------------------------------------------------- 7
 h1("7. Risks and Limitations")
@@ -473,10 +448,10 @@ bullets([
 h1("8. Conclusion")
 para(
     "When clouds block optical satellites, land-cover maps must come from radar. "
-    "This project trains a transfer-learning ResNet-50 on "
+    "This project will train a transfer-learning ResNet-50 on "
     "optical, radar and fused BigEarthNet v2.0 images under the same conditions. "
-    "It measures how much accuracy each land-cover class loses without optical "
-    "images and shows which classes a radar-only map can be trusted for."
+    "It will measure how much accuracy each land-cover class loses without optical "
+    "images and show which classes a radar-only map can be trusted for."
 )
 
 # ---------------------------------------------------------------- refs
@@ -502,5 +477,3 @@ for r in refs:
 
 doc.save(OUT)
 print("wrote", OUT)
-doc.save(HERE / "proposal_pm.docx")  # keep the repository copy in sync (never touches proposal_arm.docx)
-print("wrote", HERE / "proposal_pm.docx")
