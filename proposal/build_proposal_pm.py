@@ -1,4 +1,4 @@
-"""Build proposal/proposal_zwanzigzwei.docx (Pattern Recognition, Phase 2 proposal).
+"""Build proposal/proposal_pattern_22.docx (Pattern Recognition, Phase 2 proposal).
 
 Reuses proposal_arm.docx as a style template (fonts, headings, footer, page
 setup), clears its body and writes the Phase 2 content.
@@ -20,7 +20,7 @@ from docx.shared import Pt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TEMPLATE = HERE / "proposal_arm.docx"
-OUT = HERE / "proposal_zwanzigzwei.docx"
+OUT = HERE / "proposal_pattern_22.docx"
 FONT = "Times New Roman"
 
 GITHUB = "https://github.com/madhab452/land-cover-recognition"
@@ -65,9 +65,15 @@ def h2(text):
     _font(p.add_run(text))
 
 
+def _align(p, text):
+    """Justify, except when a line holds a very long word (a URL): justifying stretches the spaces."""
+    long_word = any(len(w) >= 40 for w in text.split())
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT if long_word else WD_ALIGN_PARAGRAPH.JUSTIFY
+
+
 def para(text, bold_lead=None, italic=False, size=None):
     p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    _align(p, text)
     p.paragraph_format.line_spacing = 1.2
     p.paragraph_format.space_after = Pt(6)
     if bold_lead:
@@ -79,7 +85,7 @@ def para(text, bold_lead=None, italic=False, size=None):
 def bullets(items):
     for item in items:
         p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        _align(p, item)
         p.paragraph_format.line_spacing = 1.2
         p.paragraph_format.left_indent = Pt(36)
         p.paragraph_format.first_line_indent = Pt(-18)
