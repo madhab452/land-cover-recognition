@@ -15,6 +15,7 @@ import matplotlib
 import numpy as np
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 import torchvision
 
 matplotlib.use("Agg")
@@ -107,12 +108,31 @@ def preview(sample_name: str):
     return fig, f"**True labels:** {truth}  ({sample['country']})"
 
 
-def predict(sample_name: str, sensor_name: str, top_k: int):
+def grad_cam(model: nn.Module, x: torch.Tensor, class_idx: int) -> np.ndarray:
+    """Grad-CAM for one class on the last ResNet stage; returns a map in [0, 1] of the patch size."""
+    store = {}
+
+    def hook(_, __, output):
+        store["act"] = output
+        output.register_hook(lambda g: store.__setitem__("grad", g))
+
+    handle = model.layer4.register_forward_hook(hook)
+    model.zero_grad()
+    model(x)[0, class_idx].backward()
+    handle.remove()
+    weights = store["grad"].mean(dim=(2, 3), keepdim=True)
+    cam = torch.relu((weights * store["act"]).sum(dim=1, keepdim=True))
+    cam = F.interpolate(cam, size=x.shape[-2:], mode="bilinear", align_corners=False)[0, 0].detach().numpy()
+    return (cam - cam.min()) / (cam.max() - cam.min() + 1e-8)
+
+
+def predict(sample_name: str, sensor_name: str, top_k: int, show_cam: bool):
     sensor = {v: k for k, v in LABELS.items()}[sensor_name]
     sample = np.load(HERE / "samples" / sample_name, allow_pickle=False)
     model = load_model(sensor)
+    x = to_input(sample, sensor)
     with torch.no_grad():
-        probs = torch.sigmoid(model(to_input(sample, sensor)))[0].numpy()
+        probs = torch.sigmoid(model(x))[0].numpy()
     order = np.argsort(probs)[::-1][: int(top_k)]
     fig, ax = plt.subplots(figsize=(7, 0.45 * len(order) + 1))
     ax.barh([CLASS_NAMES[i][:40] for i in order][::-1], probs[order][::-1], color="#2E7D32")
@@ -121,7 +141,16 @@ def predict(sample_name: str, sensor_name: str, top_k: int):
     ax.set_xlabel("probability (dashed line = threshold 0.5)")
     ax.set_title(f"{sensor_name}: top {len(order)} classes")
     fig.tight_layout()
-    return fig
+    cam_fig = None
+    if show_cam:
+        cam = grad_cam(model, to_input(sample, sensor), int(order[0]))
+        cam_fig, cax = plt.subplots(figsize=(4, 4))
+        cax.imshow(rgb_preview(sample))
+        cax.imshow(cam, cmap="jet", alpha=0.45, vmin=0, vmax=1)
+        cax.set_title(f"Grad-CAM, {sensor_name}\nclass: {CLASS_NAMES[order[0]][:36]}", fontsize=9)
+        cax.axis("off")
+        cam_fig.tight_layout()
+    return fig, cam_fig
 
 
 def main():
@@ -134,6 +163,7 @@ def main():
             sample = gr.Dropdown(samples, value=samples[0], label="Patch")
             sensor = gr.Radio(list(LABELS.values()), value=LABELS["fused"], label="Model input")
             top_k = gr.Slider(3, 10, value=5, step=1, label="Classes to show")
+            cam = gr.Checkbox(True, label="Grad-CAM for the top class")
             go = gr.Button("Predict", variant="primary")
         gr.Markdown("# Land cover when optical imagery is missing")
         with gr.Tab("Predict") as predict_tab:
@@ -141,15 +171,21 @@ def main():
                         "Switch from optical to radar to see which classes drop.")
             grid = gr.Plot(label="Patch")
             info = gr.Markdown()
-            bars = gr.Plot(label="Output: predicted classes", visible=False)
+            with gr.Row():
+                bars = gr.Plot(label="Output: predicted classes", visible=False)
+                camplot = gr.Plot(label="Output: where the model looks (Grad-CAM)", visible=False)
         with gr.Tab("Results dashboard") as dash_tab:
             dashboard.build()
         sample.change(preview, sample, [grid, info])
         demo.load(preview, sample, [grid, info])
-        go.click(lambda *args: gr.Plot(value=predict(*args), visible=True), [sample, sensor, top_k], bars)
+        def run(sample_name, sensor_name, k, show_cam):
+            fig, cam_fig = predict(sample_name, sensor_name, k, show_cam)
+            return gr.Plot(value=fig, visible=True), gr.Plot(value=cam_fig, visible=cam_fig is not None)
+
+        go.click(run, [sample, sensor, top_k, cam], [bars, camplot])
         # an old result no longer matches the input: hide it as soon as any input changes
-        for control in (sample, sensor, top_k):
-            control.change(lambda: gr.Plot(visible=False), None, bars)
+        for control in (sample, sensor, top_k, cam):
+            control.change(lambda: (gr.Plot(visible=False), gr.Plot(visible=False)), None, [bars, camplot])
         # the sidebar belongs to the Predict tab only
         predict_tab.select(lambda: gr.Sidebar(visible=True), None, side)
         dash_tab.select(lambda: gr.Sidebar(visible=False), None, side)
