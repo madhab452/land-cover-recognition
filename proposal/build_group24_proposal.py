@@ -1,9 +1,9 @@
-"""Build proposal/group_24_proposal_madhab_and_paras.docx (Pattern Recognition, Phase 2 proposal).
+"""Build proposal/group24_proposal.docx (Pattern Recognition, Phase 2 proposal).
 
 The document is built from scratch with python-docx: A4, Times New Roman, numbered headings,
 page numbers in the footer.
 
-Run:  python proposal/build_group_24_proposal_madhab_and_paras.py
+Run:  python proposal/build_group24_proposal.py
 Needs: python-docx
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ from docx.shared import Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-OUT = HERE / "group_24_proposal_madhab_and_paras.docx"
+OUT = HERE / "group24_proposal.docx"
 FONT = "Times New Roman"
 
 GITHUB = "https://github.com/madhab452/land-cover-recognition"
