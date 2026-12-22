@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/madhab452/land-cover-recognition"
 license: MIT
 abstract: "Clouds block optical satellites, so land-cover maps must then come from radar. This project trains the same ResNet-50 (ImageNet weights) on Sentinel-2 optical, Sentinel-1 radar and fused inputs from BigEarthNet v2.0 (96,007 patches, 19 classes, official geographic split). It measures how much accuracy each land-cover class loses when one sensor is missing, with bootstrap confidence intervals, confusion matrices, ROC curves and Grad-CAM maps."
-version: "2.0.0"
-date-released: "2026-12-21"
+version: "2.1.0"
+date-released: "2026-12-22"
 doi: "10.5281/zenodo.25492135"
 keywords:
   - remote sensing
