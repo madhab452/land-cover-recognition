@@ -177,8 +177,7 @@ para(
     "and the official geographic split. We report accuracy, F1 score, mean "
     "average precision, confusion matrices, ROC curves and Grad-CAM maps. We "
     "also rank the 19 classes by how much accuracy they lose when one sensor "
-    "is removed. The code runs in a Kaggle notebook and is stored in a public "
-    "GitHub repository."
+    "is removed."
 )
 para(
     "The keywords are: remote sensing, Sentinel-1, Sentinel-2, CNN, transfer learning, "
@@ -241,10 +240,6 @@ para("BigEarthNet v2.0, also called reBEN (Clasen et al., 2025). Links:")
 bullets([
     f"Official site: {BEN_SITE}",
     f"Public mirror used to build our sample: {BEN_MIRROR}",
-    f"Our 20% sample, repacked for Kaggle: {KAGGLE_DATASET}",
-    f"Code (GitHub): {GITHUB}",
-    f"Kaggle notebook: {KAGGLE_NOTEBOOK}",
-    "Zenodo DOI for the GitHub repository: https://doi.org/10.5281/zenodo.25492135",
 ])
 para("BigEarthNet v2.0 is released under the CDLA-Permissive-1.0 licence. It has "
      "no personal data.")
@@ -283,7 +278,7 @@ rows.append(["Total label occurrences", f'{int(total_row["train"]):,}', f'{int(t
              f'{int(total_row["test"]):,}'])
 table(["Class", "Train", "Validation", "Test"], rows, widths=[290, 60, 60, 60], right_cols=(1, 2, 3))
 caption("Table 2. Patches per class and split in the 20% sample "
-        "(source: artifacts/v15/artifacts/class_counts_by_split.csv).")
+        "(computed from the official split files).")
 para(
     "Because of this imbalance, we report macro-F1 and per-class scores next to "
     "micro-F1. Rare classes, for example Coastal wetlands (23 test patches) and "
@@ -306,9 +301,9 @@ para("H3. Crop, pasture and shrub classes lose the most without optical images. 
 
 h2("3.3 Pilot Result and Expected Findings")
 para(
-    "To check that the design works, we ran it once on the full data (Kaggle "
-    "version 21): ResNet-50 with ImageNet weights, 3 seeds (42, 1337, 2026) and up "
-    "to 15 epochs on a Kaggle GPU (Tesla T4). On the full test split (23,965 "
+    "To check that the design works, we ran it once on the full data: "
+    "ResNet-50 with ImageNet weights, 3 seeds (42, 1337, 2026) and up "
+    "to 15 epochs on a GPU (Tesla T4). On the full test split (23,965 "
     "patches) it gave these scores (mean ± std over the 3 seeds):"
 )
 table(
@@ -321,8 +316,7 @@ table(
     widths=[130, 110, 110, 110],
     right_cols=(1, 2, 3),
 )
-caption("Table 3. Pilot test scores (ResNet-50, 3 seeds, up to 15 epochs, Kaggle version 21). "
-        "Source: artifacts/v21/artifacts/RESULTS.md.")
+caption("Table 3. Pilot test scores (ResNet-50, 3 seeds, up to 15 epochs).")
 para("In this pilot, optical beats radar (macro-F1 difference +0.0728, 95% interval "
      "+0.0611 to +0.0856). Fused is not above optical (difference +0.0002, interval "
      "-0.0103 to +0.0097), but it is above radar by +0.0730. Permanent crops lose the "
@@ -455,9 +449,10 @@ bullets([
     "Grad-CAM maps and error analysis;",
     "saving all figures and tables to artifacts/.",
 ])
-para("The GitHub repository will contain: the notebook, the Kaggle link, dataset "
-     "information, a README with run instructions, a LICENSE, requirements, "
-     "output figures and this proposal. A Zenodo DOI (10.5281/zenodo.25492135) "
+para("The code will be published in a public GitHub repository and a Kaggle "
+     "notebook, with the dataset packed as a Kaggle dataset. The repository will "
+     "contain: the notebook, dataset information, a README with run instructions, "
+     "a LICENSE, requirements, output figures and this proposal. A Zenodo DOI "
      "will be created for each tagged release.")
 
 # ---------------------------------------------------------------- 7
