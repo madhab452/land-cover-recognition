@@ -76,12 +76,24 @@ jupyter lab land_cover.ipynb        # Run All
 
 Each local run writes to a new `artifacts-YYYY-MM-DD_HHMMSS/` folder. On a CPU, a full run on all patches takes more than a day; use a small `sample_fraction` to test (1% with 3 epochs took about 17 min on a Mac).
 
+## Front end (demo app)
+
+A small web app in [`frontend/`](frontend/README.md) lets you try the trained models without code. In the sidebar you pick a test patch and a model input (optical, radar or fused). The page shows the optical picture and the two radar bands, and **Predict** draws a bar chart of the predicted land-cover classes. A second tab, **Results dashboard**, shows the numbers and graphs of any run in `artifacts/vNN/`.
+
+```bash
+pip install -r frontend/requirements.txt
+python frontend/app.py        # open the printed local URL
+```
+
+The first run downloads the model weights (about 95 MB each) from Hugging Face: [`madhab452/land-cover-resnet50`](https://huggingface.co/madhab452/land-cover-resnet50).
+
 ## Repository map
 
 | Path | Contents |
 |---|---|
 | `land_cover.ipynb` | The experiment (current notebook) |
 | `artifacts/vNN/` | One folder per run: notebook, small outputs (`artifacts/`), figures and a version note |
+| `frontend/` | Demo web app (Gradio): predict from a patch and a results dashboard |
 | `proposal/` | Proposals (docx) and the script that builds the Phase 2 one |
 | `packaging/`, `tools/` | How the 20% archive was built and packed |
 | `SETTINGS.md` | Every setting, the proposal value and why it differs |
