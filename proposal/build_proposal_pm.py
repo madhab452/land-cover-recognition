@@ -360,7 +360,7 @@ para(
 )
 h2("4.5 CNN Model Design and Transfer Learning")
 para(
-    "ResNet-50 (He et al., 2016) with ImageNet weights (Deng et al., 2009). "
+    "ResNet-50 with ImageNet weights. "
     "The first convolution is replaced to accept 10, 2 or 12 channels. When there "
     "are three or more channels, the first three copy the pretrained RGB filters and the others "
     "start from the mean of those filters. With two channels, both start from that mean. The "
@@ -374,7 +374,7 @@ table(
     ["Setting", "Value"],
     [
         ["Loss", "Binary cross-entropy with logits on 19 sigmoid outputs (class weights tested as an extra)"],
-        ["Optimiser", "AdamW (Loshchilov & Hutter, 2019), learning rate 1e-3, weight decay 1e-4 "
+        ["Optimiser", "AdamW, learning rate 1e-3, weight decay 1e-4 "
                       "(ResNet-50 fine-tuning also tested at 3e-4)"],
         ["Schedule", "Halve the learning rate after 3 epochs without gain in validation micro-F1"],
         ["Epochs", "At most 15, with early stopping after 7 epochs without gain"],
@@ -398,7 +398,7 @@ bullets([
 ])
 h2("4.8 Explainability and Error Analysis")
 para(
-    "Grad-CAM (Selvaraju et al., 2017) shows which parts of a patch drive a "
+    "Grad-CAM shows which parts of a patch drive a "
     "prediction. We will make Grad-CAM maps for correct and wrong cases of the best "
     "optical, radar and fused models. Error analysis will list the classes with the "
     "most false positives and false negatives, and checks them against class "
@@ -467,15 +467,11 @@ para(
 h1("References")
 refs = [
     "Clasen, K. N., Hackel, L., Burgert, T., Sumbul, G., Demir, B., & Markl, V. (2025). reBEN: Refined BigEarthNet Dataset for Remote Sensing Image Analysis. IGARSS 2025 - 2025 IEEE International Geoscience and Remote Sensing Symposium, 1264–1268. https://doi.org/10.1109/igarss55030.2025.11242834",
-    "Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K., & Fei-Fei, L. (2009). ImageNet: A large-scale hierarchical image database. CVPR 2009, 248–255. https://doi.org/10.1109/CVPR.2009.5206848",
     "Drusch, M., Del Bello, U., Carlier, S., Colin, O., Fernandez, V., Gascon, F., Hoersch, B., Isola, C., Laberinti, P., Martimort, P., Meygret, A., Spoto, F., Sy, O., Marchese, F., & Bargellini, P. (2012). Sentinel-2: ESA’s Optical High-Resolution Mission for GMES Operational Services. Remote Sensing of Environment, 120, 25–36. https://doi.org/10.1016/j.rse.2011.11.026",
     "Fuller, A., Millard, K., & Green, J. (2023). CROMA: Remote Sensing Representations with Contrastive Radar-Optical Masked Autoencoders. Advances in Neural Information Processing Systems 36, 5506–5538. https://doi.org/10.52202/075280-0241",
     "hackelle. (n.d.). BigEarthNetV2-LMDB [Data set]. Hugging Face. https://huggingface.co/datasets/hackelle/BigEarthNetV2-LMDB (public mirror of BigEarthNet v2.0 from which our 20% sample was built)",
-    "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. CVPR 2016, 770–778. https://doi.org/10.1109/CVPR.2016.90",
     "Hong, D., Gao, L., Yokoya, N., Yao, J., Chanussot, J., Du, Q., & Zhang, B. (2021). More Diverse Means Better: Multimodal Deep Learning Meets Remote-Sensing Imagery Classification. IEEE Transactions on Geoscience and Remote Sensing, 59(5), 4340–4354. https://doi.org/10.1109/tgrs.2020.3016820",
     "King, M. D., Platnick, S., Menzel, W. P., Ackerman, S. A., & Hubanks, P. A. (2013). Spatial and Temporal Distribution of Clouds Observed by MODIS Onboard the Terra and Aqua Satellites. IEEE Transactions on Geoscience and Remote Sensing, 51(7), 3826–3852. https://doi.org/10.1109/tgrs.2012.2227333",
-    "Loshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. ICLR 2019. arXiv:1711.05101.",
-    "Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., & Batra, D. (2017). Grad-CAM: Visual explanations from deep networks via gradient-based localization. ICCV 2017, 618–626. https://doi.org/10.1109/ICCV.2017.74",
     "Sumbul, G., Charfuelan, M., Demir, B., & Markl, V. (2019). BigEarthNet: A Large-Scale Benchmark Archive for Remote Sensing Image Understanding. IGARSS 2019 - 2019 IEEE International Geoscience and Remote Sensing Symposium, 5901–5904. https://doi.org/10.1109/igarss.2019.8900532",
     "Sumbul, G., de Wall, A., Kreuziger, T., Marcelino, F., Costa, H., Benevides, P., Caetano, M., Demir, B., & Markl, V. (2021). BigEarthNet-MM: A Large-Scale, Multimodal, Multilabel Benchmark Archive for Remote Sensing Image Classification and Retrieval [Software and Data Sets]. IEEE Geoscience and Remote Sensing Magazine, 9(3), 174–180. https://doi.org/10.1109/mgrs.2021.3089174",
     "Torres, R., Snoeij, P., Geudtner, D., Bibby, D., Davidson, M., Attema, E., Potin, P., Rommen, B., Floury, N., Brown, M., Traver, I. N., Deghaye, P., Duesmann, B., Rosich, B., Miranda, N., Bruno, C., L’Abbate, M., Croci, R., Pietropaolo, A., … Rostan, F. (2012). GMES Sentinel-1 mission. Remote Sensing of Environment, 120, 9–24. https://doi.org/10.1016/j.rse.2011.05.028",
