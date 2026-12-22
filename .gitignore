@@ -78,3 +78,6 @@ defence/
 
 # personal checklist, local only
 CHECKLIST.md
+
+# front end: model weights are hosted on Hugging Face
+frontend/weights/
