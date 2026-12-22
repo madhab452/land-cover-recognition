@@ -427,29 +427,24 @@ para(
 )
 # ---------------------------------------------------------------- 5
 h1("5. Expected Figures and Tables")
-table(
-    ["#", "Item", "Purpose"],
-    [
-        ["F1", "Class distribution by split (bar chart)", "Show the imbalance"],
-        ["F2", "Example patches: optical, radar and labels", "Show the data"],
-        ["F3", "Accuracy / loss curves for each model", "Show training and over-fitting"],
-        ["F4", "Overall metrics by model and input (with intervals)", "Answer RQ1"],
-        ["F5", "Per-class F1 for each model (bars and heat map)", "Answer RQ2"],
-        ["F6", "Class ranking by sensor loss (ΔF1)", "Answer RQ2 and test H3"],
-        ["F7", "Confusion matrices (per class and co-occurrence)", "Show error types"],
-        ["F8", "ROC curves", "Compare models without a fixed threshold"],
-        ["F9", "Grad-CAM maps", "Show what the model looks at"],
-        ["T1", "Overall scores by input (ResNet-50, mean ± std over seeds)", "Answer RQ1"],
-        ["T2", "Classification report (precision, recall, F1, support)", "Detailed per-class result"],
-        ["T3", "Hypothesis table H1 to H3 with verdicts", "Summary of findings"],
-        ["T4", "Parameters, training time and inference time per model", "Cost of each model"],
-    ],
-    widths=[30, 280, 160],
-)
-caption("Table 3. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
+para("We expect to produce the following figures and tables and to save them with the code.")
+para("Figures:")
+bullets([
+    "Class distribution and example patches.",
+    "Training and validation curves for each model.",
+    "Overall and per-class scores for the three inputs.",
+    "Confusion matrices and ROC curves.",
+    "Grad-CAM maps.",
+])
+para("Tables:")
+bullets([
+    "Dataset summary.",
+    "Overall scores for each input.",
+    "Classification report (precision, recall, F1 per class).",
+    "Results for the hypotheses H1 to H3.",
+])
 
 # ---------------------------------------------------------------- 6
-# ---------------------------------------------------------------- 7
 h1("6. Risks, Limitations and Ethics")
 bullets([
     "We use 20% of the data. Rare classes have few test patches, so their scores are uncertain.",
