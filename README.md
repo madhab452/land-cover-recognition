@@ -9,7 +9,7 @@ Pattern Recognition, Project Phase 2.
 Clouds block optical satellites. Then land-cover maps must come from radar. This project trains the same CNN on three inputs (Sentinel-2 optical, Sentinel-1 radar, and both) and measures how much accuracy each of the 19 land-cover classes loses when one sensor is missing.
 
 - Zenodo DOI (all versions): [10.5281/zenodo.25492135](https://doi.org/10.5281/zenodo.25492135). The v1.0.0 record is [10.5281/zenodo.25492136](https://doi.org/10.5281/zenodo.25492136).
-- Proposal: [`proposal/group_24_proposal_pattern.docx`](proposal/group_24_proposal_pattern.docx)
+- Proposal: [`proposal/group_24_proposal_madhab_and_paras.docx`](proposal/group_24_proposal_madhab_and_paras.docx)
 - Kaggle notebook: https://www.kaggle.com/code/madhab452/land-cover-recognition-without-optical-imagery
 - Model weights for the demo: https://huggingface.co/madhab452/land-cover-resnet50
 

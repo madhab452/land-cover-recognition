@@ -26,7 +26,7 @@ The implementation should preferably be done in a Kaggle Notebook or another sui
 
 ### Required proposal contents
 
-You may update and submit the proposal you prepared for Advanced Research Methodologies. The proposal document must include (file: [`proposal/group_24_proposal_pattern.docx`](proposal/group_24_proposal_pattern.docx), PDF next to it):
+You may update and submit the proposal you prepared for Advanced Research Methodologies. The proposal document must include (file: [`proposal/group_24_proposal_madhab_and_paras.docx`](proposal/group_24_proposal_madhab_and_paras.docx), PDF next to it):
 
 - ✅ Project title (1.1)
 - ✅ Background and motivation (1.2)
@@ -83,7 +83,7 @@ Submit the following on Teams.
 
 **Submission materials:**
 
-- ✅ Complete proposal document: [`proposal/group_24_proposal_pattern.docx`](proposal/group_24_proposal_pattern.docx) and `.pdf` (ready; to be uploaded to Teams)
+- ✅ Complete proposal document: [`proposal/group_24_proposal_madhab_and_paras.docx`](proposal/group_24_proposal_madhab_and_paras.docx) and `.pdf` (ready; to be uploaded to Teams)
 - ✅ Public GitHub repository link: https://github.com/madhab452/land-cover-recognition
 - ✅ Kaggle Notebook link, if applicable: https://www.kaggle.com/code/madhab452/land-cover-recognition-without-optical-imagery
 - ✅ Zenodo DOI link for the GitHub repository: https://doi.org/10.5281/zenodo.25492135
