@@ -299,40 +299,20 @@ para("H2. Fused is more accurate than both single-sensor models.")
 para("H3. Crop, pasture and shrub classes lose the most without optical images. "
      "Water and built-up classes lose the least.")
 
-h2("3.3 Pilot Result and Expected Findings")
+h2("3.3 Expected Results")
 para(
-    "To check that the design works, we ran it once on the full data: "
-    "ResNet-50 with ImageNet weights, 3 seeds (42, 1337, 2026) and up "
-    "to 15 epochs on a GPU (Tesla T4). On the full test split (23,965 "
-    "patches) it gave these scores (mean ± std over the 3 seeds):"
+    "We expect the following. They are expectations, not results. We will test them "
+    "on the full test split with paired bootstrap 95% confidence intervals and will "
+    "report them even when they fail."
 )
-table(
-    ["Input", "Micro-F1", "Macro-F1", "mAP"],
-    [
-        ["Optical (S2)", "0.7516 ± 0.0064", "0.6325 ± 0.0128", "0.6906 ± 0.0136"],
-        ["Radar (S1)", "0.6992 ± 0.0046", "0.5692 ± 0.0043", "0.6196 ± 0.0048"],
-        ["Fused (S1 + S2)", "0.7561 ± 0.0015", "0.6397 ± 0.0038", "0.6980 ± 0.0031"],
-    ],
-    widths=[130, 110, 110, 110],
-    right_cols=(1, 2, 3),
-)
-caption("Table 3. Pilot test scores (ResNet-50, 3 seeds, up to 15 epochs).")
-para("In this pilot, optical beats radar (macro-F1 difference +0.0728, 95% interval "
-     "+0.0611 to +0.0856). Fused is not above optical (difference +0.0002, interval "
-     "-0.0103 to +0.0097), but it is above radar by +0.0730. Permanent crops lose the "
-     "most without optical (0.204 F1), and Marine waters, Inland waters and Urban fabric "
-     "lose little. Arable land and Complex cultivation patterns lose less than we "
-     "expected. Two of three radar runs and one of three fused runs overfit "
-     "(train-validation gap 0.07 to 0.13).")
-para("From this pilot, we expect the following in the full study:")
 bullets([
-    "Radar-only is the weakest input, but it keeps most of the accuracy (micro-F1 0.6992 against 0.7516).",
-    "Fusion gives no clear gain over optical when optical is available. Radar matters when optical is missing.",
-    "Permanent crops, natural grassland and coastal wetlands lose the most without optical. Marine and inland waters lose little.",
-    "Rare classes stay hard. Macro-F1 stays well below micro-F1.",
+    "H1: Optical-only scores clearly above radar-only, because optical bands carry colour and vegetation information that radar lacks.",
+    "H2: Fused scores above radar-only. Against optical-only we expect a small gain at most, because the optical bands already hold most of the information.",
+    "H3: Crop, pasture and shrub classes lose the most without optical images. Water and built-up classes lose the least, because radar sees their shape and roughness well.",
+    "Radar-only stays the weakest input, but it keeps most of the accuracy of the optical model.",
+    "Rare classes stay hard. Macro-F1 stays well below micro-F1, and rare classes have wide confidence intervals.",
+    "Training can overfit when it runs for many epochs, so we watch the gap between training and validation scores and use early stopping.",
 ])
-para("We will test the hypotheses with paired bootstrap confidence intervals, "
-     "and we will report them even when they fail.")
 
 # ---------------------------------------------------------------- 4
 h1("4. Proposed Methodology")
@@ -396,7 +376,7 @@ table(
     ],
     widths=[110, 360],
 )
-caption("Table 4. Training settings. All three models use the same recipe.")
+caption("Table 3. Training settings. All three models use the same recipe.")
 h2("4.7 Evaluation Metrics")
 bullets([
     "Overall: micro-F1, macro-F1, mean average precision (mAP), subset accuracy (all 19 labels right) and Hamming accuracy (share of correct label decisions).",
@@ -436,7 +416,7 @@ table(
     ],
     widths=[30, 280, 160],
 )
-caption("Table 5. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
+caption("Table 4. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
 
 # ---------------------------------------------------------------- 6
 h1("6. Code and Repository Plan")
