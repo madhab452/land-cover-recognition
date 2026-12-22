@@ -416,24 +416,7 @@ para(
     "can be checked against theirs. We will implement it in one "
     "notebook (land_cover.ipynb)."
 )
-h2("5.6 Training Setup")
-table(
-    ["Setting", "Value"],
-    [
-        ["Loss", "Binary cross-entropy with logits on 19 sigmoid outputs (class weights tested as an extra)"],
-        ["Optimiser", "AdamW, learning rate 1e-3, weight decay 1e-4 "
-                      "(ResNet-50 fine-tuning also tested at 3e-4)"],
-        ["Schedule", "Halve the learning rate after 3 epochs without gain in validation micro-F1"],
-        ["Epochs", "At most 15, with early stopping after 7 epochs without gain"],
-        ["Batch size", "128 on GPU"],
-        ["Seeds", "42, 1337, 2026"],
-        ["Hardware", "Kaggle notebook with one NVIDIA T4 GPU, mixed precision"],
-        ["Framework", "PyTorch"],
-    ],
-    widths=[110, 360],
-)
-caption("Table 4. Training settings. All three models use the same recipe.")
-h2("5.7 Evaluation Metrics")
+h2("5.6 Evaluation Metrics")
 bullets([
     "Overall: micro-F1, macro-F1, mean average precision (mAP), subset accuracy (all 19 labels right) and Hamming accuracy (share of correct label decisions).",
     "Per class: precision, recall, F1 and average precision for each of the 19 classes (scikit-learn classification report).",
@@ -443,7 +426,7 @@ bullets([
     "Sensor loss per class: ΔF1 = F1(fused) − F1(single sensor). The class ranking answers RQ2.",
     "Uncertainty: mean and standard deviation over three seeds, and paired bootstrap 95% confidence intervals over the test patches.",
 ])
-h2("5.8 Explainability and Error Analysis")
+h2("5.7 Explainability and Error Analysis")
 para(
     "Grad-CAM shows which parts of a patch drive a "
     "prediction. We will make Grad-CAM maps for correct and wrong cases of the best "
@@ -472,7 +455,7 @@ table(
     ],
     widths=[30, 280, 160],
 )
-caption("Table 5. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
+caption("Table 4. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
 
 # ---------------------------------------------------------------- 6
 # ---------------------------------------------------------------- 7
