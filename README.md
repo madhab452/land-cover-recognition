@@ -11,16 +11,19 @@ Clouds block optical satellites. Then land-cover maps must come from radar. This
 - Zenodo DOI (all versions): [10.5281/zenodo.25492135](https://doi.org/10.5281/zenodo.25492135). The v1.0.0 record is [10.5281/zenodo.25492136](https://doi.org/10.5281/zenodo.25492136).
 - Proposal: [`proposal/proposal_pattern_22.pdf`](proposal/proposal_pattern_22.pdf) ([docx](proposal/proposal_pattern_22.docx))
 - Kaggle notebook: https://www.kaggle.com/code/madhab452/land-cover-recognition-without-optical-imagery
+- Model weights for the demo: https://huggingface.co/madhab452/land-cover-resnet50
 
 ## Status
 
-This is a work in progress. The results below are from a **pilot** (1 seed, 3 epochs). They show the ranking of the inputs, not final accuracy. The final run (more seeds and epochs) is not done.
+Phase 2 is complete. The final run is Kaggle version 21 (3 seeds, up to 15 epochs, all 96,007 patches). H1 is supported, H2 and H3 are not supported (see the results below and [`artifacts/v21/`](artifacts/v21/VERSION_NOTE.md)).
 
-What is done: dataset loading, preprocessing, train/validation/test split, augmentation, ResNet-50 (ImageNet transfer learning) on three inputs, evaluation (micro/macro-F1, mAP, bootstrap intervals), training curves, per-class ranking by sensor loss, saved figures.
+What is done:
+- Pipeline: dataset loading, preprocessing, train/validation/test split, augmentation, ResNet-50 (ImageNet transfer learning) on three inputs.
+- Evaluation: micro/macro-F1, mAP, bootstrap intervals, classification report, subset and Hamming accuracy, confusion matrices, ROC curves, error analysis, Grad-CAM, training curves, per-class ranking by sensor loss, saved figures.
+- Front end: a demo app and a results dashboard (see [Front end](#front-end-demo-app)).
+- Proposal: [`proposal/`](proposal/).
 
-Also done (Kaggle v21 final run: 3 seeds, 15 epochs, see [`artifacts/v21/`](artifacts/v21/VERSION_NOTE.md); H1 supported, H2 and H3 not supported): classification report, subset and Hamming accuracy, confusion matrices, ROC curves, error analysis, Grad-CAM.
-
-What is not done yet: the Teams submission. We dropped the from-scratch CNN and the front end.
+We left out a from-scratch CNN. The assignment text is in [`assignment.md`](assignment.md).
 
 ## Results (final run, Kaggle version 21)
 
