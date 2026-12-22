@@ -20,7 +20,7 @@ from docx.shared import Pt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TEMPLATE = HERE / "proposal_arm.docx"
-OUT = ROOT / "assignement" / "Phase2_Proposal_Group24.docx"
+OUT = HERE / "proposal_pm.docx"
 FONT = "Times New Roman"
 
 GITHUB = "https://github.com/madhab452/land-cover-recognition"
@@ -477,5 +477,3 @@ for r in refs:
 
 doc.save(OUT)
 print("wrote", OUT)
-doc.save(HERE / "proposal_pm.docx")  # keep the repository copy in sync (never touches proposal_arm.docx)
-print("wrote", HERE / "proposal_pm.docx")
