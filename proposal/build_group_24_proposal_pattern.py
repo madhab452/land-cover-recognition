@@ -1,9 +1,9 @@
-"""Build proposal/proposal_pattern_22.docx (Pattern Recognition, Phase 2 proposal).
+"""Build proposal/group_24_proposal_pattern.docx (Pattern Recognition, Phase 2 proposal).
 
-Reuses proposal_arm.docx as a style template (fonts, headings, footer, page
-setup), clears its body and writes the Phase 2 content.
+The document is built from scratch with python-docx: A4, Times New Roman, numbered headings,
+page numbers in the footer.
 
-Run:  python proposal/build_proposal_pm.py
+Run:  python proposal/build_group_24_proposal_pattern.py
 Needs: python-docx
 """
 from __future__ import annotations
@@ -15,12 +15,11 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt
+from docx.shared import Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-TEMPLATE = HERE / "proposal_arm.docx"
-OUT = HERE / "proposal_pattern_22.docx"
+OUT = HERE / "group_24_proposal_pattern.docx"
 FONT = "Times New Roman"
 
 GITHUB = "https://github.com/madhab452/land-cover-recognition"
@@ -29,11 +28,52 @@ KAGGLE_NOTEBOOK = "https://www.kaggle.com/code/madhab452/land-cover-recognition-
 BEN_SITE = "https://bigearth.net"
 BEN_MIRROR = "https://huggingface.co/datasets/hackelle/BigEarthNetV2-LMDB"
 
-doc = Document(TEMPLATE)
-body = doc.element.body
-for child in list(body):
-    if child.tag != qn("w:sectPr"):
-        body.remove(child)
+doc = Document()
+
+
+def _setup_document() -> None:
+    section = doc.sections[0]
+    section.page_width, section.page_height = Pt(595.3), Pt(841.9)  # A4
+    for side in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
+        setattr(section, side, Pt(72))
+
+    def style(name, size, bold=False, before=0, after=0, align=None):
+        s = doc.styles[name]
+        s.font.name, s.font.size, s.font.bold, s.font.italic = FONT, Pt(size), bold, False
+        s.font.color.rgb = RGBColor(0, 0, 0)
+        s.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
+        for attr in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+            s.element.rPr.rFonts.attrib.pop(qn(attr), None)
+        s.paragraph_format.space_before, s.paragraph_format.space_after = Pt(before), Pt(after)
+        s.paragraph_format.line_spacing = 1.0
+        if align is not None:
+            s.paragraph_format.alignment = align
+        return s
+
+    style("Normal", 12)
+    style("Heading 1", 16, True, 18, 8)
+    style("Heading 2", 13, True, 12, 5)
+    title = style("Title", 18, True, 0, 4, WD_ALIGN_PARAGRAPH.CENTER)
+    pbdr = title.element.pPr.find(qn("w:pBdr"))  # the default Title style has a bottom rule
+    if pbdr is not None:
+        title.element.pPr.remove(pbdr)
+    # page number, centred in the footer
+    footer = section.footer.paragraphs[0]
+    footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = footer.add_run()
+    run.font.name, run.font.size = FONT, Pt(9)
+    for kind, text in (("begin", None), (None, "PAGE"), ("end", None)):
+        if kind:
+            el = OxmlElement("w:fldChar")
+            el.set(qn("w:fldCharType"), kind)
+        else:
+            el = OxmlElement("w:instrText")
+            el.set(qn("xml:space"), "preserve")
+            el.text = text
+        run._r.append(el)
+
+
+_setup_document()
 
 
 # ---------------------------------------------------------------- helpers
