@@ -464,7 +464,7 @@ bullets([
     "We use 20% of the data. Rare classes have few test patches, so their scores are uncertain.",
     "Results are for Europe, 2017 to 2018, one date per place. Labels come from the CORINE map and can contain errors.",
     "GPU time on Kaggle is limited. If three models with three seeds do not fit, we reduce seeds first and say so.",
-    "All data is public and has no personal data. The use of AI tools is made known and kept within the course limit.",
+    "All data is public and has no personal data.",
     "Three seeds give a small sample. Differences below about 0.01 macro-F1 cannot be told apart from seed noise.",
 ])
 
