@@ -68,6 +68,7 @@ def h2(text):
 def para(text, bold_lead=None, italic=False, size=None):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p.paragraph_format.line_spacing = 1.2
     p.paragraph_format.space_after = Pt(6)
     if bold_lead:
         _font(p.add_run(bold_lead), size, True)
@@ -78,9 +79,11 @@ def para(text, bold_lead=None, italic=False, size=None):
 def bullets(items):
     for item in items:
         p = doc.add_paragraph()
-        p.paragraph_format.left_indent = Pt(18)
-        p.paragraph_format.first_line_indent = Pt(-12)
-        p.paragraph_format.space_after = Pt(2)
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.paragraph_format.line_spacing = 1.2
+        p.paragraph_format.left_indent = Pt(36)
+        p.paragraph_format.first_line_indent = Pt(-18)
+        p.paragraph_format.space_after = Pt(4)
         _font(p.add_run("•  " + item))
 
 
@@ -97,12 +100,12 @@ def _borders(table):
         e = OxmlElement(f"w:{edge}")
         e.set(qn("w:val"), "single")
         e.set(qn("w:sz"), "4")
-        e.set(qn("w:color"), "808080")
+        e.set(qn("w:color"), "000000")
         b.append(e)
     tblPr.append(b)
 
 
-def _shade(cell, fill="E7EBF3"):
+def _shade(cell, fill="D9E2F3"):
     tcPr = cell._tc.get_or_add_tcPr()
     s = OxmlElement("w:shd")
     s.set(qn("w:val"), "clear")
@@ -116,7 +119,7 @@ def table(header, rows, widths=None, size=9.5, right_cols=()):
     for i, text in enumerate(header):
         c = t.rows[0].cells[i]
         c.text = ""
-        _font(c.paragraphs[0].add_run(text), size, True)
+        _font(c.paragraphs[0].add_run(text), size)
         _shade(c)
     for r in rows:
         cells = t.add_row().cells
@@ -167,16 +170,16 @@ doc.add_page_break()
 h1("Abstract")
 para(
     "Clouds block optical satellites. When that happens, land-cover maps must "
-    "come from radar images. This project will build convolutional neural networks "
+    "come from radar images. This project builds convolutional neural networks "
     "(CNNs) that read a satellite image patch and name every land-cover class "
-    "in it. We will train a ResNet-50 that starts from ImageNet weights (transfer "
+    "in it. We train a ResNet-50 that starts from ImageNet weights (transfer "
     "learning) on three inputs: optical images "
     "(Sentinel-2), radar images (Sentinel-1) and both together. All three models "
     "use the same 20% sample of BigEarthNet v2.0 (96,007 patches, 19 classes) "
-    "and the official geographic split. We will report accuracy, F1 score, mean "
+    "and the official geographic split. We report accuracy, F1 score, mean "
     "average precision, confusion matrices, ROC curves and Grad-CAM maps. We "
-    "will also rank the 19 classes by how much accuracy they lose when one sensor "
-    "is removed. The code will run in a Kaggle notebook and be stored in a public "
+    "also rank the 19 classes by how much accuracy they lose when one sensor "
+    "is removed. The code runs in a Kaggle notebook and is stored in a public "
     "GitHub repository."
 )
 para(
