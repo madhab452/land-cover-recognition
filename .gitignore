@@ -81,3 +81,6 @@ CHECKLIST.md
 
 # front end: model weights are hosted on Hugging Face
 frontend/weights/
+
+# Submission message (local only)
+submission_links.docx
