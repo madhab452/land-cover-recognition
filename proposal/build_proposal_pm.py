@@ -475,24 +475,8 @@ table(
 caption("Table 5. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
 
 # ---------------------------------------------------------------- 6
-h1("7. Code and Repository Plan")
-para("The code will follow this proposal and run top to bottom in one notebook "
-     "(land_cover.ipynb). The notebook will cover:")
-bullets([
-    "dataset loading, preprocessing, normalisation and the train / validation / test split;",
-    "augmentation, model definition (ResNet-50) and training;",
-    "evaluation: accuracy/loss curves, confusion matrices, classification report, ROC curves;",
-    "Grad-CAM maps and error analysis;",
-    "saving all figures and tables to artifacts/.",
-])
-para("The code will be published in a public GitHub repository and a Kaggle "
-     "notebook, with the dataset packed as a Kaggle dataset. The repository will "
-     "contain: the notebook, dataset information, a README with run instructions, "
-     "a LICENSE, requirements, output figures and this proposal. A Zenodo DOI "
-     "will be created for each tagged release.")
-
 # ---------------------------------------------------------------- 7
-h1("8. Risks, Limitations and Ethics")
+h1("7. Risks, Limitations and Ethics")
 bullets([
     "We use 20% of the data. Rare classes have few test patches, so their scores are uncertain.",
     "Results are for Europe, 2017 to 2018, one date per place. Labels come from the CORINE map and can contain errors.",
@@ -502,7 +486,7 @@ bullets([
 ])
 
 # ---------------------------------------------------------------- 8
-h1("9. Conclusion")
+h1("8. Conclusion")
 para(
     "When clouds block optical satellites, land-cover maps must come from radar. "
     "This project will train a transfer-learning ResNet-50 on "
