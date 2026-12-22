@@ -67,6 +67,7 @@ def h2(text):
 
 def para(text, bold_lead=None, italic=False, size=None):
     p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     p.paragraph_format.space_after = Pt(6)
     if bold_lead:
         _font(p.add_run(bold_lead), size, True)
@@ -141,16 +142,26 @@ total_row = counts.pop()  # the TOTAL line
 assert total_row["labels"] == "TOTAL"
 
 # ---------------------------------------------------------------- title
-doc.add_paragraph()
-center("Pattern Recognition · Project Phase 2", 12)
-center("Proposal and Code Implementation", 14, True)
+def cover_line(text, size=12, bold=False, after=10, before=None):
+    p = center(text, size, bold)
+    p.paragraph_format.space_after = Pt(after)
+    if before is not None:
+        p.paragraph_format.space_before = Pt(before)
+    return p
+
+
+cover_line("Pattern Recognition (Project Phase 2)", 12, before=100)
+cover_line("Proposal", 14, True, after=30)
 p = doc.add_paragraph(style="Title")
 _font(p.add_run("Land-Cover Recognition When Optical Imagery Is Unavailable"))
-center("Group 24: Lumbini Bros", 12)
-center("Team lead: Madhab Acharya", 12)
-center("Members: Madhab Acharya, Paras Ayer", 12)
-center("Phase 2 submission: December 2026", 12)
-center(f"GitHub: {GITHUB}", 10.5)
+p.paragraph_format.space_after = Pt(30)
+cover_line("Topic 46 \u00b7 Aerospace, Aviation and Space Technologies \u00b7 "
+           "Satellite Earth Observation", 11, after=40)
+cover_line("Group 24: Lumbini Bros")
+cover_line("Team lead: Madhab Acharya")
+cover_line("Members: Madhab Acharya, Paras Ayer")
+cover_line("Submission date: 22 December 2026")
+doc.add_page_break()
 
 # ---------------------------------------------------------------- abstract
 h1("Abstract")
@@ -169,9 +180,8 @@ para(
     "GitHub repository."
 )
 para(
-    "Keywords: remote sensing, Sentinel-1, Sentinel-2, CNN, transfer learning, "
-    "multi-label classification, data fusion, Grad-CAM, BigEarthNet.",
-    italic=True,
+    "The keywords are: remote sensing, Sentinel-1, Sentinel-2, CNN, transfer learning, "
+    "multi-label classification, data fusion, Grad-CAM, BigEarthNet."
 )
 
 # ---------------------------------------------------------------- 1
