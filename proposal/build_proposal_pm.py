@@ -296,19 +296,66 @@ para(
 )
 
 # ---------------------------------------------------------------- 3
-h1("3. Research Questions and Expected Results")
-h2("3.1 Research Questions")
+h1("3. Literature Review")
+h2("3.1 Overview")
+para("The studies under consideration can be classified into two categories: datasets "
+     "with which this project is enabled and studies with models which incorporate "
+     "either both the images or remove one of them. Table 3 summarises them.")
+para("A large labelled data set of Sentinel-2 images significantly enhances deep-learning "
+     "models, as demonstrated by BigEarthNet (Sumbul et al., 2019). A later version "
+     "provided a corresponding Sentinel-1 image for each location and reduced the labels "
+     "to 19 classes, permitting a reasonable comparison of radar with optical images "
+     "(Sumbul et al., 2021). Now, BigEarthNet v2.0 corrected the labels, added a "
+     "geographic split and tried out 8 models with only radar and only optical, and both. "
+     "Optical beat radar every time, and both together were slightly better (Clasen et "
+     "al., 2025). It gives us our data set, split and baseline, but only gives us overall "
+     "scores. A new model (CROMA) combining Sentinel-1 and Sentinel-2 data has shown better "
+     "results than the best optical-only model in a number of benchmarks, but it also reports "
+     "average scores (Fuller et al., 2023). Finally, models trained with two image sources are "
+     "hurt when one source is missing at test time, but they do best when trained on both "
+     "image sources (Hong et al., 2021). This is proof that a missing sensor is indeed an issue.")
+h2("3.2 Literature Review Table")
+table(
+    ["#", "Author (Year)", "What they did", "Main finding", "Why we cite it"],
+    [
+        ["1", "Sumbul et al. (2019)", "Created BigEarthNet: 590,326 Sentinel-2 patches from 10 European countries, labelled from the CORINE map; trained CNN baselines", "A large labelled archive greatly improves deep models", "Origin of our dataset and of its labelling method; optical only, no radar"],
+        ["2", "Sumbul et al. (2021)", "BigEarthNet-MM: added a matching Sentinel-1 radar patch for every location and reduced the labels to 19 classes", "Paired radar and optical images of the same place, with classes a model can learn", "These paired images and 19 classes are what we use; they make a fair radar-vs-optical comparison possible"],
+        ["3", "Clasen et al. (2025)", "BigEarthNet v2.0 (reBEN): newer image processing, corrected labels and a geographic split; tested 8 models on radar, optical and both", "Optical beats radar; both together is best, but only slightly", "Our dataset, split and baseline; reports only overall scores, not which classes lose most (our gap)"],
+        ["4", "Fuller et al. (2023)", "CROMA: a model that learns from Sentinel-1 radar and Sentinel-2 optical images of the same place together; tested on several classification and segmentation benchmarks", "Learning from radar and optical together beat the best optical-only model (e.g. +1.8% on average when fine-tuned)", "Recent evidence that radar adds useful information to optical; reports only average scores, not per-class losses"],
+        ["5", "Hong et al. (2021)", "Studied deep models that combine two image sources, on several datasets", "Training with both sources together helps a model cope when one source is missing", "Shows that a missing sensor matters for two-source models; we measure the loss per class"],
+    ],
+    widths=[18, 66, 140, 118, 128],
+    size=8.5,
+)
+caption("Table 3. Summary of reviewed literature.")
+h2("3.3 Research Gap")
+para("The studies agree that the two sensors complement each other and give better accuracy "
+     "when used together. They differ in the data, the models and the data splits they use. "
+     "None of them ranks the individual classes by how much accuracy is lost when a sensor is "
+     "missing. This project closes that gap on BigEarthNet v2.0, with the same model design for "
+     "each sensor setup and a geographically independent test set.")
+
+h1("4. Research Questions and Expected Results")
+h2("4.1 Research Questions")
 para("RQ1. How accurate are radar-only, optical-only and fused CNNs on the same "
      "geographic split of BigEarthNet v2.0?")
 para("RQ2. Which land-cover classes lose the most accuracy without optical images, "
      "and which lose the most without radar images?")
-h2("3.2 Hypotheses")
-para("H1. Optical-only is more accurate than radar-only.")
-para("H2. Fused is more accurate than both single-sensor models.")
-para("H3. Crop, pasture and shrub classes lose the most without optical images. "
-     "Water and built-up classes lose the least.")
+h2("4.2 Objectives")
+para("O1. Make a 20% sample of BigEarthNet v2.0 (about 96,000 radar-optical pairs) that keeps the "
+     "official train, validation and test groups, and save the list of patches used.")
+para("O2. Train three CNNs (optical-only, radar-only and combined) with the same design and "
+     "training settings, three times each with different random starting points.")
+para("O3. Calculate the overall accuracy and the per-class accuracy (F1 score, average precision) "
+     "and rank the classes according to the loss they suffer without each sensor.")
+para("O4. Report at the end with the code and the results.")
+h2("4.3 Hypotheses")
+para("H1. The optical-only model will be more accurate than the radar-only model in general.")
+para("H2. The combination model will perform better than the two single-sensor models.")
+para("H3. Crop, pasture and shrub classes will be affected the most without optical images, "
+     "as they differ mainly by colour. Water and built-up classes will be affected the least.")
 
-h2("3.3 Expected Results")
+h2("4.4 Expected Results")
 para(
     "We expect the following. They are expectations, not results. We will test them "
     "on the full test split with paired bootstrap 95% confidence intervals and will "
@@ -324,15 +371,15 @@ bullets([
 ])
 
 # ---------------------------------------------------------------- 4
-h1("4. Proposed Methodology")
-h2("4.1 Research Design")
+h1("5. Proposed Methodology")
+h2("5.1 Research Design")
 para(
     "This is a controlled, quantitative experiment with three models: "
     "one ResNet-50 for each input (optical, radar, fused). Only the input channels change. "
     "Data split, preprocessing, augmentation, loss, optimiser and schedule are "
     "the same. Each model will be trained with three random seeds (42, 1337, 2026)."
 )
-h2("4.2 Data Preprocessing")
+h2("5.2 Data Preprocessing")
 bullets([
     "Loading: each patch is read from a compressed NumPy file (optical: 10 × 120 × 120, radar: 2 × 120 × 120).",
     "Optical: reflectance = digital number / 10,000, clipped to [0, 1]. The 20 m bands are already resampled to the 120 × 120 grid.",
@@ -343,7 +390,7 @@ bullets([
     "Normalisation: each band is standardised with its mean and standard deviation, computed on training patches only.",
     "Labels: a 19-element 0/1 vector for each patch.",
 ])
-h2("4.3 Train, Validation and Test Split")
+h2("5.3 Train, Validation and Test Split")
 para(
     "We use the official BigEarthNet v2.0 geographic split: 47,573 train, 24,469 "
     "validation and 23,965 test patches. The split follows geography, so the test "
@@ -351,14 +398,14 @@ para(
     "stopping, learning-rate control and threshold choice. The test set is used "
     "once, for the final scores."
 )
-h2("4.4 Data Augmentation")
+h2("5.4 Data Augmentation")
 para(
     "Random horizontal and vertical flips and random 90° rotations, applied to "
     "the training set only and in the same way to all bands of a patch. We do "
     "not use colour jitter, because the bands are measurements, not colours. "
     "We also do not use random crops, because they can remove part of the land cover."
 )
-h2("4.5 CNN Model Design and Transfer Learning")
+h2("5.5 CNN Model Design and Transfer Learning")
 para(
     "ResNet-50 with ImageNet weights. "
     "The first convolution is replaced to accept 10, 2 or 12 channels. When there "
@@ -369,7 +416,7 @@ para(
     "can be checked against theirs. We will implement it in one "
     "notebook (land_cover.ipynb)."
 )
-h2("4.6 Training Setup")
+h2("5.6 Training Setup")
 table(
     ["Setting", "Value"],
     [
@@ -385,8 +432,8 @@ table(
     ],
     widths=[110, 360],
 )
-caption("Table 3. Training settings. All three models use the same recipe.")
-h2("4.7 Evaluation Metrics")
+caption("Table 4. Training settings. All three models use the same recipe.")
+h2("5.7 Evaluation Metrics")
 bullets([
     "Overall: micro-F1, macro-F1, mean average precision (mAP), subset accuracy (all 19 labels right) and Hamming accuracy (share of correct label decisions).",
     "Per class: precision, recall, F1 and average precision for each of the 19 classes (scikit-learn classification report).",
@@ -396,7 +443,7 @@ bullets([
     "Sensor loss per class: ΔF1 = F1(fused) − F1(single sensor). The class ranking answers RQ2.",
     "Uncertainty: mean and standard deviation over three seeds, and paired bootstrap 95% confidence intervals over the test patches.",
 ])
-h2("4.8 Explainability and Error Analysis")
+h2("5.8 Explainability and Error Analysis")
 para(
     "Grad-CAM shows which parts of a patch drive a "
     "prediction. We will make Grad-CAM maps for correct and wrong cases of the best "
@@ -405,7 +452,7 @@ para(
     "frequency."
 )
 # ---------------------------------------------------------------- 5
-h1("5. Expected Figures and Tables")
+h1("6. Expected Figures and Tables")
 table(
     ["#", "Item", "Purpose"],
     [
@@ -425,10 +472,10 @@ table(
     ],
     widths=[30, 280, 160],
 )
-caption("Table 4. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
+caption("Table 5. Planned figures (F) and tables (T). All figures are saved to artifacts/figures/.")
 
 # ---------------------------------------------------------------- 6
-h1("6. Code and Repository Plan")
+h1("7. Code and Repository Plan")
 para("The code will follow this proposal and run top to bottom in one notebook "
      "(land_cover.ipynb). The notebook will cover:")
 bullets([
@@ -445,16 +492,17 @@ para("The code will be published in a public GitHub repository and a Kaggle "
      "will be created for each tagged release.")
 
 # ---------------------------------------------------------------- 7
-h1("7. Risks and Limitations")
+h1("8. Risks, Limitations and Ethics")
 bullets([
     "We use 20% of the data. Rare classes have few test patches, so their scores are uncertain.",
     "Results are for Europe, 2017 to 2018, one date per place. Labels come from the CORINE map and can contain errors.",
     "GPU time on Kaggle is limited. If three models with three seeds do not fit, we reduce seeds first and say so.",
+    "All data is public and has no personal data. The use of AI tools is made known and kept within the course limit.",
     "Three seeds give a small sample. Differences below about 0.01 macro-F1 cannot be told apart from seed noise.",
 ])
 
 # ---------------------------------------------------------------- 8
-h1("8. Conclusion")
+h1("9. Conclusion")
 para(
     "When clouds block optical satellites, land-cover maps must come from radar. "
     "This project will train a transfer-learning ResNet-50 on "
