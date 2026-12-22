@@ -1,4 +1,4 @@
-"""Build proposal/proposal_zwanzigzwei.docx (Pattern Recognition, Phase 2 proposal).
+"""Build proposal/proposal_pattern_22.docx (Pattern Recognition, Phase 2 proposal).
 
 Reuses proposal_arm.docx as a style template (fonts, headings, footer, page
 setup), clears its body and writes the Phase 2 content.
@@ -20,7 +20,7 @@ from docx.shared import Pt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TEMPLATE = HERE / "proposal_arm.docx"
-OUT = HERE / "proposal_zwanzigzwei.docx"
+OUT = HERE / "proposal_pattern_22.docx"
 FONT = "Times New Roman"
 
 GITHUB = "https://github.com/madhab452/land-cover-recognition"
