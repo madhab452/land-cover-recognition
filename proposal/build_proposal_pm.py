@@ -158,9 +158,7 @@ cover_line("Proposal", 14, True, after=30)
 p = doc.add_paragraph(style="Title")
 _font(p.add_run("Land-Cover Recognition When Optical Imagery Is Unavailable"))
 p.paragraph_format.space_after = Pt(30)
-cover_line("Topic 46 \u00b7 Aerospace, Aviation and Space Technologies \u00b7 "
-           "Satellite Earth Observation", 11, after=40)
-cover_line("Group 24: Lumbini Bros")
+cover_line("Group 24: Lumbini Bros", before=40)
 cover_line("Team lead: Madhab Acharya")
 cover_line("Members: Madhab Acharya, Paras Ayer")
 cover_line("Submission date: 22 December 2026")
@@ -216,12 +214,6 @@ para(
     "maps than either alone (Clasen et al., 2025; Fuller et al., 2023). Those "
     "studies report one overall score. They do not show which land types "
     "suffer most when a sensor is missing."
-)
-para(
-    "This is Phase 2 of the project that we proposed in Advanced Research "
-    "Methodologies. The research question stays the same. In this phase we add "
-    "what the Pattern Recognition course asks for: a CNN with transfer "
-    "learning, a full evaluation and complete, reproducible code."
 )
 
 h2("1.3 Problem Statement")
