@@ -81,7 +81,7 @@ Each local run writes to a new `artifacts-YYYY-MM-DD_HHMMSS/` folder. On a CPU, 
 
 ## Front end (demo app)
 
-A small web app in [`frontend/`](frontend/README.md) lets you try the trained models without code. In the sidebar you pick a test patch and a model input (optical, radar or fused). The page shows the optical picture and the two radar bands, and **Predict** draws a bar chart of the predicted land-cover classes. A second tab, **Results dashboard**, shows the numbers and graphs of any run in `artifacts/vNN/`.
+A small web app in [`frontend/`](frontend/README.md) lets you try the trained models without code. In the sidebar you pick a test patch and a model input (optical, radar or fused). The page shows the optical picture and the two radar bands, and **Predict** draws a bar chart of the predicted land-cover classes and a Grad-CAM map (where the model looks) for the top class. A second tab, **Results dashboard**, shows the numbers and graphs of any run in `artifacts/vNN/`.
 
 ```bash
 pip install -r frontend/requirements.txt

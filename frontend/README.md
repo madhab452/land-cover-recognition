@@ -2,7 +2,7 @@
 
 A small Gradio app for the project (ResNet-50, Kaggle v21). Pick a test patch and an input
 (optical, radar or fused) and see the predicted classes. Switch from optical to radar to see
-which classes drop.
+which classes drop. A Grad-CAM map shows where the model looks for the top class.
 
 ## Run
 
