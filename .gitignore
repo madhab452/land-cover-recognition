@@ -81,3 +81,6 @@ CHECKLIST.md
 
 # front end: model weights are hosted on Hugging Face
 frontend/weights/
+
+# Proposal generator script (local only)
+proposal/build_group24_proposal.py
